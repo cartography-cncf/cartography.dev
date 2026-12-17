@@ -14,7 +14,7 @@ function Community() {
     },
     {
       image: "/images/subimage-logo.svg",
-      description: "SubImage is a cloud security platform started by Cartography's creators.",
+      description: "Subimage is a managed Cartography service and cloud security platform, started by Cartography's creators.",
       website: "https://subimage.io"
     }
   ]);
@@ -51,7 +51,7 @@ function Community() {
           </div>
         </div>
         <div className="flex flex-col flex-wrap items-start justify-center gap-6 bg-default-background px-6 py-12">
-          <span className="text-heading-1 font-heading-1 text-default-font text-center">
+          <span id="commercial-support" className="text-heading-1 font-heading-1 text-default-font text-center">
             Commercial support and/or offerings built on Cartography
           </span>
           <span className="text-body font-body text-default-font">
