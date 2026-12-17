@@ -32,7 +32,7 @@ function CommercialSupport() {
             Cartography is free, open source, and maintained in the open. These companies offer commercial support for Cartography or products built on it.
           </span>
           <span className="text-body font-body text-default-font">
-            This list is ordered randomly on each page load. Cartography follows the <a href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="content-link">CNCF vendor neutrality policy</a>. To be listed, open a pull request that adds your company to <a href="https://github.com/cartography-cncf/cartography.dev/blob/main/src/app/commercial-support/page.tsx" className="content-link">this page</a> and to the <a href="https://github.com/cartography-cncf/cartography#commercial-support" className="content-link">README</a>.
+            This list is ordered randomly on each page load. Cartography follows the <a href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="content-link">CNCF vendor neutrality policy</a>.
           </span>
           <div className="flex flex-col items-center justify-center gap-6">
             {vendorCards.map((card, index) => (
@@ -58,6 +58,20 @@ function CommercialSupport() {
               </a>
             ))}
           </div>
+          <h2 className="text-heading-2 font-heading-2 text-default-font">
+            Listing criteria
+          </h2>
+          <span className="text-body font-body text-default-font">
+            To be listed, a vendor must:
+          </span>
+          <ol className="list-decimal pl-6 flex flex-col gap-2 text-body font-body text-default-font max-w-[768px]">
+            <li>Publicly document, on its website or in its product docs, that its offering uses or supports Cartography.</li>
+            <li>Offer support, services, or a product where Cartography is a meaningful part of what customers get.</li>
+            <li>Name a contact for Cartography-related issues and work with the upstream project in good faith to report bugs and, where appropriate, contribute fixes or improvements.</li>
+          </ol>
+          <span className="text-body font-body text-default-font max-w-[768px]">
+            To be listed, open a pull request that adds your company to <a href="https://github.com/cartography-cncf/cartography.dev/blob/main/src/app/commercial-support/page.tsx" className="content-link">this page</a> and to the <a href="https://github.com/cartography-cncf/cartography#commercial-support" className="content-link">README</a>. Maintainers review each listing against these criteria. A listing may be removed if the vendor no longer meets them.
+          </span>
         </div>
       </div>
     </div>
