@@ -3,7 +3,7 @@ import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/blog", "/community"].map((route) => ({
+  const routes = ["", "/blog", "/community", "/commercial-support"].map((route) => ({
     url: `${SITE_URL}${route}`,
   }));
 
