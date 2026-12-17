@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const description =
-  "Join the Cartography community, learn how to contribute, and find commercial support for the open source project.";
+  "Join the Cartography community: monthly meetings, Slack, contributing, and security reporting for the open source project.";
 
 export const metadata: Metadata = {
   title: "Community | Cartography",
