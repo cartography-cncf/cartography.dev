@@ -32,7 +32,7 @@ function CommercialSupport() {
             Cartography is free, open source, and maintained in the open. These companies offer commercial support for Cartography or products built on it.
           </span>
           <span className="text-body font-body text-default-font">
-            This list is ordered randomly on each page load. Cartography follows the <a href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="content-link">CNCF vendor neutrality policy</a>.
+            Cartography follows the <a href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="content-link">CNCF vendor neutrality policy</a>.
           </span>
           <div className="flex flex-col items-center justify-center gap-6">
             {vendorCards.map((card, index) => (
