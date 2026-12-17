@@ -8,11 +8,6 @@ function CommercialSupport() {
   // Guidance: descriptions here should be short and plainly stated. No marketing speak.
   const [vendorCards, setVendorCards] = useState([
     {
-      image: "/images/cloudanix-logo.svg",
-      description: "CloudAnix is a cloud and code security platform.",
-      website: "https://cloudanix.com"
-    },
-    {
       image: "/images/subimage-logo.svg",
       description: "Subimage is a managed Cartography service and cloud security platform, started by Cartography's creators.",
       website: "https://subimage.io"
