@@ -31,12 +31,14 @@ const ADOPTERS = [
   { name: "Corelight", src: "/images/company1.png", width: 900, height: 257, className: "h-10" },
   { name: "Foursquare", src: "/images/foursquare-logo.png", width: 800, height: 182, className: "h-7" },
   { name: "Intel", src: "/images/intel-logo.png", width: 800, height: 316, className: "h-9" },
+  { name: "LangChain", src: "/images/langchain-logo.svg", width: 131, height: 24, className: "h-6" },
   { name: "Lyft", src: "/images/lyft-logo.png", width: 2560, height: 1814, className: "h-9 brightness-0" },
   { name: "Neo4j", src: "/images/neo4j-logo.svg", width: 7121, height: 2372, className: "h-8" },
   { name: "SeatGeek", src: "/images/seatgeek-logo.png", width: 820, height: 585, className: "h-14" },
   { name: "Superhuman", src: "/images/superhuman.png", width: 2001, height: 287, className: "h-5" },
   { name: "Thought Machine", src: "/images/company3.svg", width: 284, height: 80, className: "h-10" },
   { name: "Tines", src: "/images/tines-logo.svg", width: 103, height: 32, className: "h-8" },
+  { name: "Veriff", src: "/images/veriff-logo.svg", width: 1000, height: 271, className: "h-6" },
 ];
 
 const STEPS = [
@@ -171,7 +173,7 @@ export default async function HomePage() {
           <h2 id="adopters" className="text-2xl sm:text-3xl">
             Used by 70+ organizations
           </h2>
-          <ul className="mx-auto mt-6 flex max-w-[46rem] flex-wrap items-center justify-center gap-x-9 gap-y-6">
+          <ul className="mx-auto mt-6 flex max-w-[54rem] flex-wrap items-center justify-center gap-x-9 gap-y-6">
             {ADOPTERS.map(({ name, src, width, height, className }) => (
               <li key={name}>
                 <Image
