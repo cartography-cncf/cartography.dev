@@ -27,16 +27,16 @@ import { useCases } from "@/lib/use-cases";
 import { vendors } from "@/lib/vendors";
 
 const ADOPTERS = [
-  { name: "Bird", src: "/images/company2.png", width: 140, height: 36, className: "h-6" },
-  { name: "Corelight", src: "/images/company1.png", width: 900, height: 257, className: "h-10" },
+  { name: "Bird", src: "/images/company2.png", width: 140, height: 36, className: "h-6 brightness-0" },
+  { name: "Corelight", src: "/images/company1.png", width: 900, height: 257, className: "h-9" },
   { name: "Foursquare", src: "/images/foursquare-logo.png", width: 800, height: 182, className: "h-7" },
-  { name: "Intel", src: "/images/intel-logo.png", width: 800, height: 316, className: "h-9" },
+  { name: "Intel", src: "/images/intel-logo.png", width: 800, height: 316, className: "h-8" },
   { name: "LangChain", src: "/images/langchain-logo.svg", width: 131, height: 24, className: "h-6" },
-  { name: "Lyft", src: "/images/lyft-logo.png", width: 2560, height: 1814, className: "h-9 brightness-0" },
+  { name: "Lyft", src: "/images/lyft-logo.png", width: 2560, height: 1814, className: "h-8 brightness-0" },
   { name: "Neo4j", src: "/images/neo4j-logo.svg", width: 7121, height: 2372, className: "h-8" },
-  { name: "SeatGeek", src: "/images/seatgeek-logo.png", width: 820, height: 585, className: "h-14" },
+  { name: "SeatGeek", src: "/images/seatgeek-logo.png", width: 820, height: 585, className: "h-11 brightness-0" },
   { name: "Superhuman", src: "/images/superhuman.png", width: 2001, height: 287, className: "h-5" },
-  { name: "Thought Machine", src: "/images/company3.svg", width: 284, height: 80, className: "h-10" },
+  { name: "Thought Machine", src: "/images/company3.svg", width: 284, height: 80, className: "h-9" },
   { name: "Tines", src: "/images/tines-logo.svg", width: 103, height: 32, className: "h-8" },
   { name: "Veriff", src: "/images/veriff-logo.svg", width: 1000, height: 271, className: "h-6" },
 ];
@@ -44,19 +44,20 @@ const ADOPTERS = [
 const STEPS = [
   {
     title: "Start a Neo4j database",
-    body: "Your graph lives in a database that you run, on your own machine or servers.",
+    body: "This runs Neo4j in Docker and accepts connections only from your machine.",
+    // NEO4J_AUTH=none turns off the password, so the ports stay on the loopback address.
     command:
-      "docker run -d --publish=7474:7474 --publish=7687:7687 \\\n  -v data:/data --env=NEO4J_AUTH=none neo4j:5-community",
+      "docker run -d \\\n  -p 127.0.0.1:7474:7474 \\\n  -p 127.0.0.1:7687:7687 \\\n  -v data:/data \\\n  -e NEO4J_AUTH=none \\\n  neo4j:5-community",
   },
   {
     title: "Sync your infrastructure",
-    body: "Cartography reads provider APIs with the credentials you already use, then writes assets and relationships.",
-    command: "pip install cartography\ncartography --neo4j-uri bolt://localhost:7687 --selected-modules aws",
+    body: "Cartography reads your AWS account with the credentials in your shell, then writes what it finds to Neo4j.",
+    command: "pip install cartography\ncartography \\\n  --neo4j-uri bolt://localhost:7687 \\\n  --selected-modules aws",
   },
   {
     title: "Explore the map",
-    body: "Open the Neo4j browser at localhost:7474 and run a query, or run the built-in security rules.",
-    command: "cartography-rules run all",
+    body: "Open Neo4j Browser at localhost:7474 and run this query to see what's in your AWS account.",
+    command: "MATCH p = (:AWSAccount)-[:RESOURCE]->()\nRETURN p LIMIT 50",
   },
 ];
 
@@ -71,8 +72,8 @@ const WALL_COLUMNS = 7;
 const USE_CASE_COLORS = [
   "bg-land-deep text-ink",
   "bg-ocean text-white",
-  "bg-panel text-white",
-  "bg-tangerine text-navy",
+  "bg-panel text-white dark:bg-panel-deep",
+  "bg-tangerine text-navy dark:bg-[#B4481F] dark:text-white",
 ];
 
 const FAQ = [
@@ -84,7 +85,7 @@ const FAQ = [
   {
     question: "What does infrastructure mapping mean?",
     answer:
-      "Infrastructure mapping records which systems you run and how they connect: which role a server uses, which image a container runs, and who can read a bucket. A map answers questions that a list of assets can't.",
+      "Infrastructure mapping records which systems you run and how they connect: which role a server uses, which image a container runs, and who can read a bucket.",
   },
   {
     question: "Is Cartography free?",
@@ -97,7 +98,7 @@ const FAQ = [
   {
     question: "Do I need to know Cypher?",
     answer:
-      "It helps, and it's quick to pick up: a query looks like the path it searches for. The docs have sample queries for every provider, and the built-in rules run without any Cypher.",
+      "It helps. The docs have sample queries for every provider, and the built-in rules run without any Cypher.",
   },
 ];
 
@@ -148,19 +149,13 @@ export default async function HomePage() {
                 Cartography maps your infrastructure
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-                Pull your cloud, identity, code, and SaaS assets into one graph. See what you have, who can reach it,
-                and how it all connects.
+                An open source tool that syncs your cloud, identity, code, and SaaS assets into a Neo4j graph, so you
+                can query how they connect.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a href={INSTALL_URL} className="btn btn-primary">
                   Get started
                 </a>
-                <a href={GITHUB_URL} className="btn btn-plain">
-                  <Star size={18} weight="fill" className="text-tangerine" aria-hidden />
-                  Star on GitHub
-                </a>
-              </div>
-              <div className="mt-5 flex">
                 <CopyCommand command="pip install cartography" />
               </div>
             </div>
@@ -173,7 +168,7 @@ export default async function HomePage() {
           <h2 id="adopters" className="text-2xl sm:text-3xl">
             Used by 70+ organizations
           </h2>
-          <ul className="mx-auto mt-6 flex max-w-[54rem] flex-wrap items-center justify-center gap-x-9 gap-y-6">
+          <ul className="mx-auto mt-8 grid max-w-[66rem] grid-cols-3 items-center justify-items-center gap-x-6 gap-y-7 sm:grid-cols-4 sm:gap-x-9 lg:grid-cols-6">
             {ADOPTERS.map(({ name, src, width, height, className }) => (
               <li key={name}>
                 <Image
@@ -182,22 +177,21 @@ export default async function HomePage() {
                   width={width}
                   height={height}
                   unoptimized={src.endsWith(".svg")}
-                  className={`w-auto opacity-75 mix-blend-multiply grayscale dark:mix-blend-screen dark:invert ${className}`}
+                  className={`w-auto max-w-full object-contain opacity-75 mix-blend-multiply grayscale dark:mix-blend-screen dark:invert ${className}`}
                 />
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="quickstart" className="page pt-28">
+        <section aria-labelledby="quickstart" className="page pt-20 lg:pt-28">
           <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
             <div className="lg:sticky lg:top-12 lg:self-start">
               <h2 id="quickstart" className="h-section">
-                Draw your first map this afternoon
+                Draw your first map
               </h2>
               <p className="lede mt-5">
-                Cartography is a Python command and a Neo4j database. Run both on your laptop, then move them to a
-                server when you&apos;re ready.
+                You need Python, Docker, and AWS credentials with read access. Everything runs on your laptop.
               </p>
               <a href={TUTORIAL_URL} className="btn btn-plain mt-7">
                 Follow the tutorial
@@ -207,7 +201,7 @@ export default async function HomePage() {
               {STEPS.map(({ title, body, command }, i) => (
                 <li key={title} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 pb-12 last:pb-0">
                   {i < STEPS.length - 1 && (
-                    <span aria-hidden className="absolute bottom-1 left-[1.4rem] top-14 border-l-[3px] border-dashed border-coral" />
+                    <span aria-hidden className="absolute bottom-2 left-[1.4rem] top-14 border-l-[3px] border-dashed border-coral" />
                   )}
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-outline bg-land-deep font-display text-2xl font-extrabold leading-none">
                     {i + 1}
@@ -223,39 +217,38 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="integrations" className="page pt-32">
+        <section aria-labelledby="integrations" className="page pt-20 lg:pt-32">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <h2 id="integrations" className="h-section">
-                {integrationCount} places to chart
+                {integrationCount} integrations
               </h2>
               <p className="lede mt-4">
-                Every integration writes to the same graph, so a query can start in Okta, pass through AWS, and end at a
-                container.
+                They all write to the same graph, so one query can start at an Okta user and end at an S3 bucket.
               </p>
             </div>
             <Link href="/integrations" className="btn btn-plain self-start md:self-auto">
               See every integration
             </Link>
           </div>
-          <div className="mt-10 rounded-2xl border-[2.5px] border-outline bg-sea p-2 sm:p-3">
+          <div className="mt-10 rounded-2xl border-[2.5px] border-outline bg-sea p-2 sm:p-3 lg:pb-6 lg:pr-6">
             <div aria-hidden className="hidden grid-cols-7 pb-1.5 pl-7 text-center text-sm font-semibold text-accent-deep lg:grid">
               {Array.from({ length: WALL_COLUMNS }, (_, i) => (
                 <span key={i}>{String.fromCharCode(65 + i)}</span>
               ))}
             </div>
             <div className="flex">
-              <div aria-hidden className="hidden w-7 flex-col justify-around text-sm font-semibold text-accent-deep lg:flex">
+              <div aria-hidden className="hidden w-7 flex-col items-center justify-around pr-1 text-sm font-semibold text-accent-deep lg:flex">
                 {Array.from({ length: wall.length / WALL_COLUMNS }, (_, i) => (
                   <span key={i}>{i + 1}</span>
                 ))}
               </div>
               <ul className="grid flex-1 grid-cols-3 gap-px overflow-hidden rounded-lg bg-sea-deep sm:grid-cols-4 lg:grid-cols-7">
                 {wall.map((integration, i) => (
-                  <li key={integration.id} className={i >= 24 ? "hidden sm:block" : undefined}>
+                  <li key={integration.id} className={i >= 16 ? "hidden lg:block" : i >= 12 ? "hidden sm:block" : undefined}>
                     <a
                       href={integrationDocsUrl(integration.id)}
-                      className="flex h-full flex-col items-center justify-center gap-3 bg-paper px-2 py-7 text-center text-sm font-medium transition-colors hover:bg-land"
+                      className="flex h-full flex-col items-center gap-3 bg-paper px-2 py-5 lg:py-7 text-center text-sm font-medium transition-colors hover:bg-land"
                     >
                       <IntegrationIcon integration={integration} size={34} />
                       {integration.name}
@@ -267,41 +260,42 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="use-cases" className="page pt-32">
+        <section aria-labelledby="use-cases" className="page pt-20 lg:pt-32">
           <h2 id="use-cases" className="h-section max-w-2xl">
-            One map, many expeditions
+            What teams use it for
           </h2>
-          <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <ul className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
             {useCases.map(({ slug, name, summary, path }, i) => (
-              <li key={slug} className={`relative rounded-2xl p-7 sm:p-9 ${USE_CASE_COLORS[i]}`}>
+              <li key={slug} className={`relative flex flex-col rounded-2xl p-7 sm:p-9 ${USE_CASE_COLORS[i]}`}>
                 <h3 className="text-3xl sm:text-4xl">
-                  <Link href={`/use-cases/${slug}`} className="underline-offset-[6px] after:absolute after:inset-0 after:rounded-2xl hover:underline">
+                  <Link href={`/use-cases/${slug}`} className="underline decoration-[color-mix(in_srgb,currentColor_40%,transparent)] decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:rounded-2xl hover:decoration-current">
                     {name}
                   </Link>
                 </h3>
-                <p className="mb-14 mt-3 max-w-md text-lg leading-relaxed">{summary}</p>
-                <Trail stops={path} />
+                <p className="mb-10 mt-3 max-w-md text-lg leading-relaxed lg:mb-14">{summary}</p>
+                <div className="mt-auto">
+                  <Trail stops={path} />
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="community" className="page pt-32">
+        <section aria-labelledby="community" className="page pt-20 lg:pt-32">
           <div className="dots grid grid-cols-1 gap-12 rounded-2xl border-[2.5px] border-outline bg-land p-7 sm:p-12 lg:grid-cols-2">
             <div>
               <h2 id="community" className="h-section">
                 Join the crew
               </h2>
               <p className="mt-5 max-w-md text-lg leading-relaxed">
-                Cartography is built in the open by 150+ contributors. Ask a question, share a query, or add the
-                integration you wish existed.
+                More than 150 people have contributed to Cartography. The maintainers are in #cartography on CNCF Slack.
               </p>
               <p className="mt-6 flex items-center gap-2 font-semibold">
-                <Star size={20} weight="fill" className="text-coral" aria-hidden />
+                <Star size={20} weight="fill" className="text-[rgb(var(--route))]" aria-hidden />
                 {formatStars(stars)} stars on GitHub
               </p>
             </div>
-            <ul className="space-y-3">
+            <ul className="divide-y-2 divide-outline/20 lg:-my-5">
               {[
                 { href: SLACK_URL, icon: SlackLogo, title: "Chat on Slack", body: "#cartography on the CNCF workspace" },
                 { href: MEETING_URL, icon: CalendarBlank, title: "Come to the monthly meeting", body: "Open to everyone, on Zoom" },
@@ -311,12 +305,12 @@ export default async function HomePage() {
                 <li key={title}>
                   <Link
                     href={href}
-                    className="flex items-center gap-4 rounded-xl border-2 border-outline bg-paper px-5 py-4 transition-colors hover:bg-sea-pale"
+                    className="group flex items-center gap-5 rounded-lg py-5"
                   >
-                    <Icon size={28} weight="fill" className="shrink-0 text-accent" aria-hidden />
+                    <Icon size={28} weight="fill" className="shrink-0 text-accent-deep" aria-hidden />
                     <span>
-                      <span className="block font-semibold">{title}</span>
-                      <span className="block text-ink-soft">{body}</span>
+                      <span className="block text-lg font-semibold underline-offset-4 group-hover:underline">{title}</span>
+                      <span className="block">{body}</span>
                     </span>
                   </Link>
                 </li>
@@ -325,7 +319,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="blog" className="page pt-32">
+        <section aria-labelledby="blog" className="page pt-20 lg:pt-32">
           <div className="flex items-end justify-between gap-6">
             <h2 id="blog" className="h-section">
               Field notes
@@ -334,7 +328,7 @@ export default async function HomePage() {
               Read the blog
             </Link>
           </div>
-          <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-3">
             {posts.map((post) => (
               <li key={post.slug} className="border-t-[3px] border-outline pt-5">
                 <time dateTime={post.date} className="text-sm text-ink-soft">
@@ -351,21 +345,21 @@ export default async function HomePage() {
           </ul>
         </section>
 
-        <section aria-labelledby="faq" className="page grid grid-cols-1 gap-x-16 gap-y-8 pt-32 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <section aria-labelledby="faq" className="page grid grid-cols-1 gap-x-16 gap-y-8 pt-20 lg:pt-32 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
           <h2 id="faq" className="h-section">
             Common questions
           </h2>
           <Faq items={FAQ} />
         </section>
 
-        <section aria-labelledby="commercial-support" className="page pt-24">
+        <section aria-labelledby="commercial-support" className="page pt-20 lg:pt-24">
           <div className="grid grid-cols-1 items-center gap-x-12 gap-y-8 rounded-2xl bg-sea p-8 sm:p-10 lg:grid-cols-2">
             <div>
               <h2 id="commercial-support" className="text-3xl sm:text-4xl">
                 Want help running Cartography?
               </h2>
               <p className="mt-3 max-w-lg text-lg leading-relaxed">
-                These companies offer commercial support for Cartography or products built on it.{" "}
+                Listed vendors offer commercial support for Cartography or products built on it.{" "}
                 <Link href="/commercial-support" className="link !text-accent-deep">
                   See how companies get listed
                 </Link>

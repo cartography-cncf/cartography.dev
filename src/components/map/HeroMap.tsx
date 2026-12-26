@@ -18,13 +18,21 @@ import {
   type Route,
 } from "./atlas";
 
-const NAVY = "#14294F";
 const INK = "rgb(var(--ink))";
 const HALO = "rgb(var(--halo))";
 const SEA = "rgb(var(--sea))";
 const ROUTE = "rgb(var(--route))";
+const ROUTE_TEXT = "rgb(var(--route-text))";
 
-function Scenery() {
+/** Whether a box fits in the part of the map that phones show for a route. */
+function fits(route: Route, x1: number, y1: number, x2: number, y2: number) {
+  const [x, y, width] = route.view;
+  return x1 >= x && x2 <= x + width && y1 >= y && y2 <= y + width * 0.85;
+}
+
+function Scenery({ route }: { route: Route }) {
+  // Phones crop the map, so they skip any drawing that the crop would cut in half.
+  const onPhones = (...box: [number, number, number, number]) => (fits(route, ...box) ? undefined : "max-sm:hidden");
   return (
     <>
       <g fill="none" strokeLinejoin="round">
@@ -51,25 +59,26 @@ function Scenery() {
       </g>
 
       <g className="font-display" fill={INK} opacity={0.13} fontWeight={800}>
-        <text x={318} y={262} fontSize={76} letterSpacing={18} transform="rotate(-4 318 262)">
+        <text x={484} y={268} fontSize={60} letterSpacing={10} transform="rotate(-4 484 268)" className={onPhones(484, 212, 640, 270)}>
           AWS
         </text>
       </g>
       <g className="font-sea" fill="rgb(var(--sea-text))" fontStyle="italic" fontSize={21}>
-        <text x={120} y={206} textAnchor="middle">Okta</text>
-        <text x={776} y={328} textAnchor="middle">GitHub</text>
-        <text x={20} y={272} fontSize={26}>
+        <text x={120} y={206} textAnchor="middle" className={onPhones(98, 190, 142, 212)}>Okta</text>
+        <text x={776} y={328} textAnchor="middle" className={onPhones(744, 310, 808, 334)}>GitHub</text>
+        <text x={20} y={272} fontSize={26} className={onPhones(20, 250, 124, 306)}>
           <tspan x={20}>The open</tspan>
           <tspan x={44} dy={28}>internet</tspan>
         </text>
-        <text x={548} y={608} textAnchor="end">Here be CVEs</text>
+        <text x={548} y={608} textAnchor="end" className={onPhones(436, 590, 676, 614)}>Here be CVEs</text>
       </g>
 
       {/* Hills */}
       <g fill="rgb(var(--land-deep))" stroke={INK} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" opacity={0.75}>
-        <path d="M352 104l15-24 15 24M371 104l11-17 12 17" />
-        <path d="M628 206l14-23 15 23M314 344l14-22 14 22M330 344l11-17 12 17" />
-        <path d="M424 524l12-20 13 20M442 524l10-15 11 15" />
+        <path d="M352 104l15-24 15 24M371 104l11-17 12 17" className={onPhones(350, 78, 396, 106)} />
+        <path d="M628 206l14-23 15 23" className={onPhones(626, 181, 659, 208)} />
+        <path d="M314 344l14-22 14 22M330 344l11-17 12 17" className={onPhones(312, 320, 355, 346)} />
+        <path d="M424 524l12-20 13 20M442 524l10-15 11 15" className={onPhones(422, 502, 465, 526)} />
       </g>
 
       {/* Ship */}
@@ -85,7 +94,7 @@ function Scenery() {
       </g>
 
       {/* Sea serpent */}
-      <g transform="translate(626 592)">
+      <g transform="translate(626 592)" className={onPhones(436, 548, 676, 614)}>
         <g stroke={INK} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" fill="#207495">
           <path d="M-22 10c0-26 24-26 24 0h-8c0-13-8-13-8 0z" />
           <path d="M-52 10c-2-10 2-17 9-20-1 8 5 12 4 20z" />
@@ -97,18 +106,22 @@ function Scenery() {
       </g>
 
       {/* Compass rose, made from the logo */}
-      <g transform="translate(784 84)">
-        <circle r={47} fill="#FFFEFD" stroke={NAVY} strokeWidth={2.5} />
+      <g transform="translate(784 84)" className={onPhones(735, 18, 833, 133)}>
+        <circle r={47} fill="rgb(var(--compass))" stroke={INK} strokeWidth={2.5} />
         <path
           d="M0-41v7M0 41v-7M41 0h-7M-41 0h7M29-29l-4 4M-29 29l4-4M29 29l-4-4M-29-29l4 4"
-          stroke={NAVY}
+          stroke={INK}
           strokeWidth={2}
           strokeLinecap="round"
         />
         <g transform="scale(.7) translate(-47 -50)">
+          {/* The outline shows only in the dark theme, where the navy petal would disappear. */}
+          <g stroke="rgb(var(--petal-edge))" strokeWidth={5} strokeLinejoin="round">
+            <LogoPetals />
+          </g>
           <LogoPetals />
         </g>
-        <path d="M-9-44L0-64l9 20q-9-4-18 0z" fill="#DF3B26" stroke={NAVY} strokeWidth={2.25} strokeLinejoin="round" />
+        <path d="M-9-44L0-64l9 20q-9-4-18 0z" fill="#DF3B26" stroke={INK} strokeWidth={2.25} strokeLinejoin="round" />
       </g>
     </>
   );
@@ -131,12 +144,12 @@ function Halo({ x, y, children, ...rest }: { x: number; y: number; children: Rea
   );
 }
 
-function Place({ id, state }: { id: NodeId; state: "off" | "on" | "goal" }) {
+function Place({ id, state, className }: { id: NodeId; state: "off" | "on" | "goal"; className?: string }) {
   const { at: [x, y], name, icon: Icon } = nodes[id];
   const on = state !== "off";
   return (
-    <g>
-      <circle cx={x} cy={y + 2.5} r={21} fill={INK} />
+    <g className={className}>
+      <circle cx={x} cy={y + 2.5} r={21} fill="rgb(var(--node-shadow))" stroke="rgb(var(--node-shadow))" strokeWidth={2.5} />
       <circle cx={x} cy={y} r={21} fill={on ? (state === "goal" ? "#DF3B26" : "#207495") : "rgb(var(--surface))"} stroke={INK} strokeWidth={2.5} style={{ transition: "fill 200ms" }} />
       <Icon x={x - 12} y={y - 12} size={24} weight={on ? "fill" : "bold"} color={on ? "#fff" : INK} />
       <Halo x={x} y={y + 42} fill={INK} fontWeight={on ? 700 : 500} className="map-name font-sans">
@@ -181,7 +194,7 @@ function InfraMap({ route }: { route: Route }) {
         role="img"
         aria-label={`Map of cloud infrastructure drawn as islands. The highlighted route goes from ${stops.map((id) => nodes[id].name).join(" to ")}.`}
       >
-        <Scenery />
+        <Scenery route={route} />
         <g fill="none" stroke={INK} strokeOpacity={0.38} strokeWidth={2} strokeLinecap="round" strokeDasharray="1 7">
           {edges.map((edge) => (
             <path key={edge.from + edge.to} d={edgePath(edge)} />
@@ -192,13 +205,14 @@ function InfraMap({ route }: { route: Route }) {
           <Place
             key={id}
             id={id}
+            className={fits(route, nodes[id].at[0] - 40, nodes[id].at[1] - 24, nodes[id].at[0] + 40, nodes[id].at[1] + 48) || stops.includes(id) ? undefined : "max-sm:hidden"}
             state={id === stops[stops.length - 1] ? "goal" : stops.includes(id) ? "on" : "off"}
           />
         ))}
         {routeEdges(route).map((edge) => {
           const [x, y] = edgeLabelAt(edge);
           return (
-            <Halo key={edge.from + edge.to} x={x} y={y} fill={ROUTE} fontWeight={500} className="map-relationship font-mono">
+            <Halo key={edge.from + edge.to} x={x} y={y} fill={ROUTE_TEXT} fontWeight={500} className="map-relationship font-mono">
               {edge.label}
             </Halo>
           );
@@ -222,8 +236,8 @@ export function HeroMap({ children }: { children: ReactNode }) {
       </div>
 
       <div className="page relative mt-2 lg:mt-4">
-        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border-[2.5px] border-outline bg-paper shadow-[0_6px_0_rgb(var(--outline))] lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
-          <div className="p-3 sm:p-4">
+        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border-[2.5px] border-outline bg-panel shadow-[0_6px_0_rgb(var(--outline))] lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+          <div className="bg-paper p-3 sm:p-4">
             <h2 className="px-3 pb-2 pt-1 text-2xl">Ask the map</h2>
             <ul>
               {routes.map((candidate) => {
@@ -238,7 +252,7 @@ export function HeroMap({ children }: { children: ReactNode }) {
                     >
                       <svg viewBox="0 0 20 20" width={16} height={16} aria-hidden className="shrink-0">
                         {selected ? (
-                          <path d="M4 4l12 12M16 4L4 16" stroke={ROUTE} strokeWidth={4} strokeLinecap="round" />
+                          <circle cx={10} cy={10} r={6.25} fill={ROUTE} />
                         ) : (
                           <circle cx={10} cy={10} r={5} fill="none" stroke="currentColor" strokeWidth={2.5} />
                         )}
@@ -250,8 +264,8 @@ export function HeroMap({ children }: { children: ReactNode }) {
               })}
             </ul>
           </div>
-          <div className="flex min-h-[14rem] flex-col justify-center bg-panel px-5 py-6 sm:px-8">
-            <Cypher code={route.cypher} className="lg:!text-[0.95rem]" />
+          <div className="relative flex min-h-[14rem] flex-col justify-center px-5 py-6 sm:px-8">
+            <Cypher code={route.cypher} className="xl:!text-[0.95rem]" />
           </div>
         </div>
       </div>

@@ -24,6 +24,10 @@
     --accent-deep: 23 90 117;
     --halo: 255 254 253;
     --route: 223 59 38;
+    --route-text: 184 44 27;
+    --compass: 255 254 253;
+    --petal-edge: 255 254 253;
+    --node-shadow: 20 41 79;
     --ring-1: 205 230 236;
     --ring-2: 191 223 231;
     --ring-3: 169 211 222;
@@ -52,6 +56,10 @@
       --accent-deep: 165 219 236;
       --halo: 11 23 48;
       --route: 255 106 82;
+    --route-text: 255 154 132;
+    --compass: 21 38 71;
+    --petal-edge: 245 236 218;
+    --node-shadow: 7 15 33;
       --ring-1: 22 58 81;
       --ring-2: 29 71 95;
       --ring-3: 43 96 121;
@@ -67,7 +75,11 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply flex min-h-screen flex-col bg-paper font-sans text-ink antialiased;
+  }
+
+  main {
+    @apply w-full flex-1;
   }
 
   h1,
@@ -163,7 +175,7 @@
 }
 
 .map-relationship {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .map-svg {
@@ -173,8 +185,8 @@
   overflow: visible;
 }
 
-/* Small screens zoom in on the current route instead of shrinking the labels. */
-@media (max-width: 1023px) {
+/* Phones zoom in on the current route instead of shrinking the labels. */
+@media (max-width: 639px) {
   .map-frame {
     aspect-ratio: 1 / 0.85;
     overflow: hidden;
@@ -191,14 +203,25 @@
   }
 }
 
-/* Keeps labels the same size on a phone, whatever the zoom. */
-@media (max-width: 639px) {
+/* The map is at its smallest where the hero first splits into two columns. */
+@media (min-width: 1024px) and (max-width: 1199px) {
   .map-name {
-    font-size: calc(var(--view-w) * 0.033px);
+    font-size: 19px;
   }
 
   .map-relationship {
-    font-size: calc(var(--view-w) * 0.0255px);
+    font-size: 17px;
+  }
+}
+
+/* Keeps labels the same size on a phone, whatever the zoom. */
+@media (max-width: 639px) {
+  .map-name {
+    font-size: calc(var(--view-w) * 0.031px);
+  }
+
+  .map-relationship {
+    font-size: calc(var(--view-w) * 0.026px);
   }
 }
 

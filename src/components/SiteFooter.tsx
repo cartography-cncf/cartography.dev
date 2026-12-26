@@ -77,8 +77,8 @@ export function SiteFooter() {
       </div>
 
       <div className="bg-footer text-white">
-        <div className="page grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
-          <div>
+        <div className="page grid grid-cols-2 gap-x-8 gap-y-12 py-16 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+          <div className="col-span-2 lg:col-span-1">
             <svg viewBox="6 9 82 82" width={72} height={72} aria-hidden>
               <LogoPetalsOnNavy />
             </svg>

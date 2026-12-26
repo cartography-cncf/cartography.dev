@@ -35,7 +35,19 @@ const PLACES = [
   {
     icon: CalendarBlank,
     title: "Monthly meeting",
-    body: "Hear what's shipping, bring a topic, or listen in. Everyone is welcome.",
+    body: (
+      <>
+        Bring a topic or just listen in. Past{" "}
+        <a href={MINUTES_URL} className="link">
+          minutes
+        </a>{" "}
+        and{" "}
+        <a href={RECORDINGS_URL} className="link">
+          recordings
+        </a>{" "}
+        are public.
+      </>
+    ),
     href: MEETING_URL,
     action: "See the calendar",
   },
@@ -57,7 +69,7 @@ const CONTRIBUTIONS = [
   {
     href: `${DOCS_URL}dev/writing-intel-modules.html`,
     title: "Add an integration",
-    body: "Teach Cartography about a provider that it doesn't map yet.",
+    body: "Write a module for a provider that Cartography doesn't support yet.",
   },
   {
     href: CONTRIBUTING_URL,
@@ -72,11 +84,11 @@ export default function CommunityPage() {
       <SiteHeader />
       <main id="main">
         <PageHero
-          title="Come make maps with us"
-          intro="Cartography is a CNCF Sandbox project and makes decisions fully in the open. Here is where to find the people behind it."
+          title="Get involved"
+          intro="Cartography is a CNCF Sandbox project. Talk to maintainers on Slack, come to the monthly meeting, or send a pull request."
         />
 
-        <ul className="page grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
+        <ul className="page pt-6 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
           {PLACES.map(({ icon: Icon, title, body, href, action }) => (
             <li key={title} className="flex flex-col items-start">
               <Icon size={44} weight="fill" className="text-accent" aria-hidden />
@@ -89,18 +101,6 @@ export default function CommunityPage() {
           ))}
         </ul>
 
-        <p className="page pt-10 text-ink-soft">
-          Missed a meeting? Read the{" "}
-          <a href={MINUTES_URL} className="link">
-            minutes
-          </a>{" "}
-          or watch the{" "}
-          <a href={RECORDINGS_URL} className="link">
-            recordings
-          </a>
-          .
-        </p>
-
         <section aria-labelledby="contribute" className="page grid grid-cols-1 gap-x-16 gap-y-8 pt-24 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
           <div>
             <h2 id="contribute" className="h-section">
@@ -112,7 +112,7 @@ export default function CommunityPage() {
             {CONTRIBUTIONS.map(({ href, title, body }) => (
               <li key={title} className="relative py-6">
                 <h3 className="text-2xl">
-                  <a href={href} className="underline-offset-4 after:absolute after:inset-0 hover:underline">
+                  <a href={href} className="underline decoration-accent/40 decoration-2 underline-offset-4 after:absolute after:inset-0 hover:decoration-accent">
                     {title}
                   </a>
                 </h3>
@@ -129,7 +129,7 @@ export default function CommunityPage() {
             </h2>
             <p className="mt-3 leading-relaxed">
               Please don&apos;t open a public issue. Follow the steps in the{" "}
-              <a href={SECURITY_URL} className="link">
+              <a href={SECURITY_URL} className="link !text-accent-deep">
                 security policy
               </a>
               .
@@ -141,7 +141,7 @@ export default function CommunityPage() {
             </h2>
             <p className="mt-3 leading-relaxed">
               Companies that offer commercial support or products built on Cartography are listed on the{" "}
-              <Link href="/commercial-support" className="link">
+              <Link href="/commercial-support" className="link !text-accent-deep">
                 commercial support page
               </Link>
               .

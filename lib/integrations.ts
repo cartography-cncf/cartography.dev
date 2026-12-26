@@ -20,7 +20,7 @@ const GROUPS: { slug: string; title: string; description: string; modules: Recor
   {
     slug: "cloud",
     title: "Cloud and infrastructure",
-    description: "Accounts, compute, storage, networks, databases, and the permissions between them.",
+    description: "Accounts, compute, storage, networks, and permissions.",
     modules: {
       aws: "AWS",
       azure: "Azure",
@@ -40,7 +40,7 @@ const GROUPS: { slug: string; title: string; description: string; modules: Recor
   {
     slug: "identity",
     title: "Identity and access",
-    description: "Users, groups, applications, and who can sign in to what.",
+    description: "Users, groups, applications, and sign-in access.",
     modules: {
       duo: "Duo",
       googleworkspace: "Google Workspace",
@@ -57,7 +57,7 @@ const GROUPS: { slug: string; title: string; description: string; modules: Recor
   {
     slug: "code",
     title: "Code and delivery",
-    description: "Repositories, dependencies, pipelines, and the images they build.",
+    description: "Repositories, dependencies, pipelines, and container images.",
     modules: {
       bitbucket: "Bitbucket",
       circleci: "CircleCI",
@@ -96,7 +96,7 @@ const GROUPS: { slug: string; title: string; description: string; modules: Recor
   {
     slug: "ai",
     title: "AI platforms",
-    description: "Models, agents, API keys, and the people who hold them.",
+    description: "Model providers, agents, projects, and API keys.",
     modules: {
       anthropic: "Anthropic",
       baseten: "Baseten",
@@ -126,7 +126,7 @@ const GROUPS: { slug: string; title: string; description: string; modules: Recor
   {
     slug: "devices",
     title: "Devices",
-    description: "Laptops, phones, servers, and who carries them.",
+    description: "Managed laptops, phones, and servers.",
     modules: {
       bigfix: "BigFix",
       jamf: "Jamf",
@@ -138,7 +138,7 @@ const GROUPS: { slug: string; title: string; description: string; modules: Recor
   {
     slug: "saas",
     title: "Business and on-call tools",
-    description: "People, tickets, chat, and who gets paged.",
+    description: "HR directories, issue trackers, chat, and on-call schedules.",
     modules: {
       jira: "Jira",
       notion: "Notion",

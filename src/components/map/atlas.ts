@@ -68,14 +68,14 @@ export interface Edge {
 }
 
 export const edges: Edge[] = [
-  { from: "person", to: "sso", label: "CAN_ASSUME_IDENTITY", bend: -26, nudge: [4, -14] },
+  { from: "person", to: "sso", label: "CAN_ASSUME_IDENTITY", bend: -26, nudge: [4, -25] },
   { from: "sso", to: "role", label: "ALLOWED_BY", bend: 18, nudge: [-34, 26] },
   { from: "role", to: "bucket", label: "CAN_READ", bend: -20, nudge: [-26, -18] },
   { from: "internet", to: "group", label: "0.0.0.0/0", bend: 30, nudge: [-14, 26] },
   { from: "group", to: "instance", label: "MEMBER_OF", bend: -16, nudge: [30, -14] },
   { from: "cve", to: "package", label: "AFFECTS", bend: 14, nudge: [38, -20] },
   { from: "package", to: "image", label: "DEPLOYED", bend: -16, nudge: [40, 6] },
-  { from: "image", to: "container", label: "RESOLVED_IMAGE", bend: 18, nudge: [2, 27] },
+  { from: "image", to: "container", label: "RESOLVED_IMAGE", bend: 18, nudge: [2, -24] },
   { from: "image", to: "repo", label: "PACKAGED_FROM", bend: -20, nudge: [-20, -20] },
   { from: "agent", to: "image", label: "DETECTED_IN", bend: 16, nudge: [46, 14] },
   { from: "container", to: "role", label: "runs with", bend: -14, nudge: [-44, 12] },
@@ -121,18 +121,18 @@ export interface Route {
 export const routes: Route[] = [
   {
     id: "identity",
-    question: "Who can read our S3 buckets?",
+    question: "Which Okta users can read S3 buckets?",
     stops: ["person", "sso", "role", "bucket"],
     cypher: `MATCH path =
   (:OktaUser)-[:CAN_ASSUME_IDENTITY]->(:AWSSSOUser)
   <-[:ALLOWED_BY]-(:AWSRole)
   -[:CAN_READ]->(:AWSS3Bucket)
 RETURN path LIMIT 50`,
-    view: [44, 20, 630],
+    view: [44, 16, 610],
   },
   {
     id: "exposure",
-    question: "What can the internet reach?",
+    question: "Which EC2 instances face the internet?",
     stops: ["internet", "group", "instance"],
     cypher: `MATCH path =
   (:AWSIpRange {id: "0.0.0.0/0"})
@@ -141,11 +141,11 @@ RETURN path LIMIT 50`,
   <-[:MEMBER_OF_EC2_SECURITY_GROUP]-(i:AWSEC2Instance)
 WHERE i.exposed_internet = true
 RETURN path`,
-    view: [20, 210, 430],
+    view: [6, 210, 444],
   },
   {
     id: "vulnerabilities",
-    question: "Which running containers have an exploited CVE?",
+    question: "Which containers have an exploited CVE?",
     stops: ["cve", "package", "image", "container"],
     cypher: `MATCH (m:CVEMetadata {is_kev: true})-[:ENRICHES]->(cve:CVE)
 MATCH (cve)-[:AFFECTS]->(:PackageVersion)
@@ -164,7 +164,7 @@ RETURN c.id, repo.name`,
   },
   {
     id: "agents",
-    question: "What can our AI agents get to?",
+    question: "Which buckets can AI agents read?",
     stops: ["agent", "image", "container", "role", "bucket"],
     cypher: `MATCH (a:AIAgent)-[:DETECTED_IN]->(:Image)
   <-[:RESOLVED_IMAGE]-(c:AWSECSContainer)

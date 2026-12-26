@@ -52,16 +52,15 @@ export default function UseCasePage({ params }: Props) {
       />
       <SiteHeader />
       <main id="main">
-        <PageHero title={useCase.headline} intro={useCase.intro}>
+        <PageHero title={useCase.name} intro={useCase.intro}>
           <Trail stops={useCase.path} />
         </PageHero>
 
-        <section aria-label={useCase.title} className="page pt-4">
-          <h2 className="h-section max-w-3xl">{useCase.title}</h2>
-          <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-3">
+        <section aria-label="What you get" className="page pt-6">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-3">
             {useCase.points.map(({ title, body }) => (
               <div key={title} className="border-t-[3px] border-outline pt-5">
-                <h3 className="text-2xl">{title}</h3>
+                <h2 className="text-2xl">{title}</h2>
                 <p className="mt-2 leading-relaxed text-ink-soft">{body}</p>
               </div>
             ))}
@@ -79,7 +78,7 @@ export default function UseCasePage({ params }: Props) {
                   <h3 className="text-2xl leading-tight">{question}</h3>
                   <p className="mt-3 leading-relaxed">{note}</p>
                 </div>
-                <div className="flex flex-col justify-center bg-panel px-6 py-7 sm:px-8">
+                <div className="relative flex flex-col justify-center bg-panel px-6 py-7 sm:px-8">
                   <Cypher code={cypher} />
                 </div>
               </div>
@@ -107,7 +106,7 @@ export default function UseCasePage({ params }: Props) {
 
         <section aria-labelledby="integrations" className="page pt-24">
           <h2 id="integrations" className="h-section">
-            Good places to start
+            Integrations to start with
           </h2>
           <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {getIntegrations(useCase.integrations).map((integration) => (

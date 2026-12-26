@@ -10,7 +10,6 @@ export interface UseCase {
   /** Page <title>, without the site name. */
   title: string;
   description: string;
-  headline: string;
   intro: string;
   /** One line for cards and lists. */
   summary: string;
@@ -31,9 +30,8 @@ export const useCases: UseCase[] = [
     title: "Open source cloud asset inventory",
     description:
       "Build a cloud asset inventory across AWS, Azure, Google Cloud, Kubernetes, and SaaS with Cartography, an open source CNCF project. Query every asset and its relationships.",
-    headline: "An asset inventory that knows how things connect",
     intro:
-      "A list of assets tells you what exists. Cartography also records what each asset belongs to, talks to, and depends on, so the inventory can answer the next question too.",
+      "Cartography records every asset it finds, with the account it belongs to, the network it sits in, and the identities that can use it. You search all of it with one query language.",
     summary: "List every asset across your clouds and SaaS tools, along with its account, tags, and neighbors.",
     path: ["Account", "Network", "Database", "Tag"],
     points: [
@@ -46,7 +44,7 @@ export const useCases: UseCase[] = [
         body: "Each sync updates what changed and removes what is gone, so deleted assets don't linger.",
       },
       {
-        title: "The same words everywhere",
+        title: "Shared labels",
         body: "Shared labels such as Container, Image, and UserAccount let one query cover many providers.",
       },
     ],
@@ -86,14 +84,13 @@ RETURN r.name, d.version`,
     title: "Open source attack path analysis",
     description:
       "Trace attack paths from the internet to your data with Cartography, an open source security graph. Query exposure, identity, and permissions across clouds with Cypher.",
-    headline: "Find the route before someone else does",
     intro:
-      "Attackers move along relationships: an open port, a role, a bucket. Cartography stores those relationships as a graph, so you can follow the same route with a query.",
+      "An open port leads to an instance, the instance has a role, and the role can read a bucket. Cartography stores each of those links, so you can query the whole route.",
     summary: "Follow the route from an open port or a stolen login to the data behind it.",
     path: ["Internet", "Security group", "Instance", "Role"],
     points: [
       {
-        title: "Exposure, worked out",
+        title: "Internet exposure",
         body: "Cartography marks compute that the internet can reach, based on security groups, load balancers, and public addresses.",
       },
       {
@@ -147,7 +144,6 @@ RETURN path LIMIT 50`,
     title: "Open source CSPM with a security graph",
     description:
       "Run CIS, SOC 2, ISO 27001, and NIST AI RMF checks against your own infrastructure graph with Cartography, open source software for cloud security posture management.",
-    headline: "Posture checks you can read, run, and change",
     intro:
       "Cartography ships with rules that query the graph for risky configuration. Every rule is a Cypher query in the open source repository, so you can see what it checks and why it fired.",
     summary: "Run CIS, SOC 2, and ISO 27001 checks against the graph from your terminal.",
@@ -198,20 +194,19 @@ RETURN a.name, b.name`,
     name: "Vulnerability management",
     title: "Open source vulnerability management with a graph",
     description:
-      "Connect CVEs from Trivy, Docker Scout, Semgrep, and other scanners to the containers that run them and the repositories that built them with Cartography.",
-    headline: "Fix the vulnerabilities that are running",
+      "Link findings from Trivy, Docker Scout, Semgrep, and other scanners to the images they affect, the containers that use them, and their source repositories.",
     intro:
-      "Scanners report on images and packages. Cartography connects those findings to the containers in production and the repository that built them, so you know what to fix first and who can fix it.",
-    summary: "Trace a CVE to the containers that run it and the repository that can fix it.",
+      "Scanners report on images and packages. Cartography connects those findings to the containers that use each image and the repository that built it.",
+    summary: "Find the containers that use an affected image, and the repository where the fix goes.",
     path: ["CVE", "Package", "Image", "Container"],
     points: [
       {
-        title: "Running, not theoretical",
-        body: "Follow a CVE to the image, then to the containers running that image right now.",
+        title: "Deployed images",
+        body: "Follow a CVE to the image, then to the containers that were running it at the last sync.",
       },
       {
         title: "Known exploitation",
-        body: "CVE metadata adds the CISA KEV catalog and more, so you can start with what attackers already use.",
+        body: "CVE metadata flags vulnerabilities in CISA's Known Exploited Vulnerabilities catalog.",
       },
       {
         title: "Back to the source",

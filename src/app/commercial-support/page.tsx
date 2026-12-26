@@ -26,9 +26,9 @@ export default function CommercialSupportPage() {
       <main id="main">
         <PageHero
           title="Commercial support"
-          intro="Cartography is free, open source, and maintained in the open. These companies offer commercial support for Cartography or products built on it."
+          intro="Listed vendors offer commercial support for Cartography or products built on it."
         />
-        <div className="page">
+        <div className="page pt-6">
           <p className="text-ink-soft">
             Vendors are listed alphabetically. Cartography follows the{" "}
             <a href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="link">
@@ -64,14 +64,14 @@ export default function CommercialSupportPage() {
                 ))}
               </ol>
               <p>
-                To be listed, open a pull request that adds your company to{" "}
+                To apply, open two pull requests: one that adds your company to{" "}
                 <a
                   href="https://github.com/cartography-cncf/cartography.dev/blob/main/lib/vendors.ts"
                   className="link"
                 >
                   the vendor list
                 </a>{" "}
-                and to the{" "}
+                and one that adds it to the{" "}
                 <a href="https://github.com/cartography-cncf/cartography#commercial-support" className="link">
                   README
                 </a>

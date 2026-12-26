@@ -1,37 +1,19 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { Check, Copy } from "@phosphor-icons/react";
+import { CopyButton } from "./CopyButton";
 
 export function CopyCommand({ command, tone = "light" }: { command: string; tone?: "light" | "navy" }) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1600);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  const Icon = copied ? Check : Copy;
+  const navy = tone === "navy";
   return (
-    <button
-      type="button"
-      onClick={() => navigator.clipboard.writeText(command).then(() => setCopied(true))}
-      aria-label={`Copy command: ${command}`}
-      className={`group flex max-w-full items-start gap-3 rounded-xl px-4 py-3 text-left font-mono text-sm leading-relaxed transition-colors ${
-        tone === "navy" ? "w-full justify-between bg-panel text-white hover:bg-panel-deep" : "bg-surface/75 hover:bg-surface dark:bg-sea-deep/50 dark:hover:bg-sea-deep"
+    <div
+      className={`flex max-w-full items-start gap-2 rounded-xl py-1.5 pl-4 pr-1.5 font-mono text-[0.8125rem] sm:text-sm leading-relaxed ${
+        navy ? "w-full justify-between bg-panel text-white" : "bg-surface/75 dark:bg-sea-deep/50"
       }`}
     >
-      <code className="min-w-0 overflow-x-auto whitespace-pre">{command}</code>
-      <Icon
-        size={18}
-        weight="bold"
-        aria-hidden
-        className={`mt-0.5 shrink-0 ${copied ? "text-tangerine" : "opacity-60 group-hover:opacity-100"}`}
+      <code className="min-w-0 whitespace-pre-wrap py-1.5 [overflow-wrap:anywhere]">{command}</code>
+      <CopyButton
+        text={command}
+        label={`Copy command: ${command}`}
+        className={navy ? "hover:bg-white/15" : "hover:bg-surface dark:hover:bg-sea-deep"}
       />
-      <span role="status" className="sr-only">
-        {copied ? "Copied" : ""}
-      </span>
-    </button>
+    </div>
   );
 }

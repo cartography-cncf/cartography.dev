@@ -20,8 +20,8 @@ export default function UseCasesPage() {
       <SiteHeader />
       <main id="main">
         <PageHero
-          title="What teams do with the map"
-          intro="Sync once, then ask different questions of the same graph. Each guide has queries that you can copy and run."
+          title="What teams use Cartography for"
+          intro="Each guide has Cypher queries that you can copy and run on your own graph."
         />
         <ul className="page">
           {useCases.map(({ slug, name, summary, path }) => (

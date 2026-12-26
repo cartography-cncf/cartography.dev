@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/dates";
 import { pageMetadata } from "@/lib/site";
 
 const description =
-  "Project updates, technical deep dives, and community stories from the people who build and use Cartography.";
+  "Release news, engineering write-ups, and talks from Cartography maintainers and users.";
 
 export const metadata = pageMetadata({
   title: "Blog | Cartography",
@@ -22,7 +22,7 @@ export default function BlogPage() {
       <SiteHeader />
       <main id="main">
         <PageHero title="The Cartography blog" intro={description} />
-        <ul className="page">
+        <ul className="page pt-8">
           {getAllPosts().map((post) => (
             <li
               key={post.slug}

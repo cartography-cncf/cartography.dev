@@ -24,7 +24,7 @@ export default function NotFound() {
             </svg>
             <h1 className="h-page mt-6">You&apos;ve sailed off the map</h1>
             <p className="mt-4 max-w-md text-lg leading-relaxed">
-              This page doesn&apos;t exist, or it moved. Head back to charted waters.
+              This page doesn&apos;t exist, or it moved.
             </p>
             <Link href="/" className="btn btn-primary mt-8">
               Go to the home page
