@@ -1,64 +1,34 @@
 import "./globals.css";
-import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import type { Metadata, Viewport } from "next";
+import { Alegreya, Alegreya_Sans, IBM_Plex_Mono, Public_Sans } from "next/font/google";
+import { SITE_URL, pageMetadata } from "@/lib/site";
 
-const description =
-  "Cartography is an open source tool that maps your infrastructure, helping you visualize relationships between services, resources, and infrastructure components.";
+const display = Alegreya_Sans({ subsets: ["latin"], weight: "800", variable: "--font-display" });
+const sans = Public_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const sea = Alegreya({ subsets: ["latin"], weight: "500", style: "italic", variable: "--font-sea" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Cartography - Open Source Infrastructure Mapping Tool",
-  description,
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
+  ...pageMetadata({
     title: "Cartography - Open Source Infrastructure Mapping Tool",
-    description,
-    url: "/",
-    siteName: "Cartography",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Cartography - Open Source Infrastructure Mapping Tool",
-    description,
-  },
+    description:
+      "Cartography is an open source tool that maps your cloud, identity, code, and SaaS assets into one Neo4j graph, so you can see what you have and how it connects.",
+    path: "/",
+  }),
   icons: {
     icon: [
-      {
-        url: "/images/cartography-black-icon.svg",
-        type: "image/svg+xml",
-      },
-      {
-        url: "/favicon.ico",
-        sizes: "32x32",
-      },
+      { url: "/images/cartography-icon.svg", type: "image/svg+xml" },
+      { url: "/images/favicon.ico", sizes: "32x32" },
     ],
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* eslint-disable-next-line */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+export const viewport: Viewport = { themeColor: "#DCEEF2" };
 
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${sans.variable} ${sea.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

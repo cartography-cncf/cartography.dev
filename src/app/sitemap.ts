@@ -1,9 +1,18 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
+import { useCases } from "@/lib/use-cases";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/blog", "/community", "/commercial-support"].map((route) => ({
+  const routes = [
+    "",
+    "/integrations",
+    "/use-cases",
+    ...useCases.map(({ slug }) => `/use-cases/${slug}`),
+    "/blog",
+    "/community",
+    "/commercial-support",
+  ].map((route) => ({
     url: `${SITE_URL}${route}`,
   }));
 

@@ -24,17 +24,11 @@
       }
     ],
     "paths": {
+      "@/components/*": [
+        "./src/components/*"
+      ],
       "@/*": [
         "./*"
-      ],
-      "@/subframe/*": [
-        "./src/subframe/*"
-      ],
-      "@/ui/*": [
-        "src/ui/*"
-      ],
-      "@subframe/core": [
-        "./src/subframe/core"
       ]
     }
   },

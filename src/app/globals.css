@@ -2,115 +2,288 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  font-family: Inter;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-navy antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold;
+    font-variant-numeric: lining-nums;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-tangerine;
+  }
+
+  ::selection {
+    @apply bg-land-deep text-navy;
+  }
 }
 
-body {
-  flex-grow: 1;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  .h-page {
+    @apply text-[2.75rem] leading-[1.02] tracking-[-0.015em] sm:text-6xl;
+  }
+
+  .h-section {
+    @apply text-4xl leading-[1.05] tracking-[-0.01em] sm:text-5xl;
+  }
+
+  .lede {
+    @apply text-lg leading-relaxed text-navy-soft;
+  }
+
+  .link {
+    @apply font-medium text-ocean underline decoration-ocean/40 decoration-2 underline-offset-4 transition-colors hover:text-ocean-deep hover:decoration-ocean-deep;
+  }
+
+  /* A button with a thick bottom edge that sinks when you press it. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border-2 border-navy px-5 pb-3 pt-2.5 text-base font-semibold;
+    box-shadow: inset 0 -4px 0 var(--edge);
+    transition: box-shadow 90ms, padding 90ms, background-color 120ms;
+  }
+
+  .btn:active {
+    @apply pb-2.5 pt-3;
+    box-shadow: inset 0 -1px 0 var(--edge);
+  }
+
+  .btn-primary {
+    --edge: #175a75;
+    @apply bg-ocean text-white hover:bg-[#25809f];
+  }
+
+  .btn-plain {
+    --edge: #d5dde6;
+    @apply bg-white text-navy hover:bg-sea-pale;
+  }
+
+  .dots {
+    background-image: radial-gradient(rgb(20 41 79 / 0.13) 1px, transparent 1.25px);
+    background-size: 20px 20px;
+  }
+
+  /* Dissolves the section above into the one below. Set the color with text-*. */
+  .dither {
+    @apply block h-24 w-full bg-current;
+    -webkit-mask: url("/images/dither.svg") repeat-x top left / 16px 96px;
+    mask: url("/images/dither.svg") repeat-x top left / 16px 96px;
+  }
+
+  .icon-mask {
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
 }
 
-/* Content link styling */
-.content-link {
-  @apply text-brand-600 hover:text-brand-700;
+/* ---------- Hero map ---------- */
+.map-frame {
+  position: relative;
 }
 
-/* Blog prose styling for rendered markdown */
+.map-name {
+  font-size: 16px;
+}
+
+.map-relationship {
+  font-size: 13px;
+}
+
+.map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Small screens zoom in on the current route instead of shrinking the labels. */
+@media (max-width: 1023px) {
+  .map-frame {
+    aspect-ratio: 1 / 0.85;
+    overflow: hidden;
+  }
+
+  .map-svg {
+    position: absolute;
+    width: calc(860 / var(--view-w) * 100%);
+    left: calc(var(--view-x) / var(--view-w) * -100%);
+    top: calc(var(--view-y) / var(--view-w) / 0.85 * -100%);
+    max-width: none;
+    transition: left 700ms cubic-bezier(0.3, 0.7, 0.2, 1), top 700ms cubic-bezier(0.3, 0.7, 0.2, 1),
+      width 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+}
+
+/* Keeps labels the same size on a phone, whatever the zoom. */
+@media (max-width: 639px) {
+  .map-name {
+    font-size: calc(var(--view-w) * 0.033px);
+  }
+
+  .map-relationship {
+    font-size: calc(var(--view-w) * 0.0255px);
+  }
+}
+
+.route-reveal {
+  stroke-dasharray: 1;
+  animation: route-draw 1.5s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+.route-late {
+  animation: route-pop 380ms cubic-bezier(0.3, 1.7, 0.5, 1) 1.35s both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-bob {
+  animation: map-bob 5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes route-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes map-bob {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .route-reveal,
+  .route-late,
+  .map-bob {
+    animation: none;
+  }
+
+  .map-svg {
+    transition: none;
+  }
+}
+
+/* ---------- Blog posts ---------- */
 .prose {
-  @apply text-body font-body text-default-font leading-relaxed;
+  overflow-wrap: anywhere;
+  @apply text-[1.0625rem] leading-[1.75] text-navy;
 }
 
-.prose h1 {
-  @apply text-heading-1 font-heading-1 text-default-font mt-10 mb-4;
+.prose > * + * {
+  @apply mt-5;
 }
 
+.prose h1,
 .prose h2 {
-  @apply text-heading-2 font-heading-2 text-default-font mt-8 mb-3;
+  @apply mt-12 text-3xl leading-tight;
 }
 
 .prose h3 {
-  @apply text-heading-3 font-heading-3 text-default-font mt-6 mb-2;
+  @apply mt-9 text-2xl leading-tight;
 }
 
-.prose p {
-  @apply mb-4 text-subtext-color;
+.prose h4 {
+  @apply mt-8 font-bold;
 }
 
 .prose a {
-  @apply text-brand-600 hover:text-brand-700 underline;
+  @apply font-medium text-ocean underline decoration-ocean/40 decoration-2 underline-offset-4 hover:decoration-ocean-deep;
+  overflow-wrap: anywhere;
 }
 
 .prose ul {
-  @apply list-disc pl-6 mb-4 text-subtext-color;
+  @apply list-disc pl-6 marker:text-tangerine;
 }
 
 .prose ol {
-  @apply list-decimal pl-6 mb-4 text-subtext-color;
+  @apply list-decimal pl-6 marker:font-semibold marker:text-navy-soft;
 }
 
-.prose li {
-  @apply mb-2;
+.prose li + li {
+  @apply mt-2;
 }
 
 .prose strong {
-  @apply font-semibold text-default-font;
+  @apply font-bold;
 }
 
 .prose blockquote {
-  @apply border-l-4 border-neutral-200 pl-4 italic text-subtext-color my-4;
-}
-
-.prose code {
-  @apply bg-neutral-100 rounded px-1.5 py-0.5 text-sm font-mono;
+  @apply rounded-xl bg-land px-6 py-4;
 }
 
 .prose pre {
-  @apply rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed;
+  @apply overflow-x-auto rounded-xl border-2 border-navy/10 bg-sea-pale py-4 font-mono text-sm leading-relaxed;
 }
 
 .prose pre code {
-  @apply bg-transparent p-0;
-}
-
-/* rehype-pretty-code syntax highlighting */
-.prose figure[data-rehype-pretty-code-figure] {
-  @apply my-4;
-}
-
-.prose figure[data-rehype-pretty-code-figure] pre {
-  @apply border border-neutral-200;
-}
-
-.prose [data-rehype-pretty-code-figure] code {
   @apply grid;
 }
 
-.prose [data-rehype-pretty-code-figure] code [data-line] {
-  @apply px-4;
+.prose pre [data-line] {
+  @apply px-5;
 }
 
-.prose code[data-line-numbers] [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
-  @apply inline-block w-4 mr-4 text-right text-neutral-400;
-}
-
-.prose code[data-line-numbers] {
-  counter-reset: line;
-}
-
-/* Inline code should not inherit syntax highlighting styles */
 .prose :not(pre) > code {
-  @apply bg-neutral-100 rounded px-1.5 py-0.5 text-sm font-mono;
+  @apply rounded-md bg-sea-pale px-1.5 py-0.5 font-mono text-[0.9em];
 }
 
 .prose hr {
-  @apply border-neutral-200 my-8;
+  @apply my-10 border-t-2 border-dashed border-navy/20;
 }
 
 .prose img {
-  @apply rounded-lg my-4;
+  @apply rounded-xl border-2 border-navy/10;
+}
+
+.prose table {
+  @apply block w-full overflow-x-auto text-base;
+}
+
+.prose th,
+.prose td {
+  @apply border-b border-rule py-2 pr-6 text-left align-top;
 }
