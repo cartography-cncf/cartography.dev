@@ -29,7 +29,7 @@ export default function CommercialSupportPage() {
           intro="Cartography is free, open source, and maintained in the open. These companies offer commercial support for Cartography or products built on it."
         />
         <div className="page">
-          <p className="text-navy-soft">
+          <p className="text-ink-soft">
             Vendors are listed alphabetically. Cartography follows the{" "}
             <a href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="link">
               CNCF vendor neutrality policy
@@ -41,9 +41,9 @@ export default function CommercialSupportPage() {
               <li key={name}>
                 <a
                   href={website}
-                  className="grid grid-cols-1 items-center gap-x-10 gap-y-5 rounded-2xl border-2 border-rule bg-white p-8 transition-colors hover:border-navy sm:grid-cols-[12rem_minmax(0,1fr)]"
+                  className="grid grid-cols-1 items-center gap-x-10 gap-y-5 rounded-2xl border-2 border-rule bg-surface p-8 transition-colors hover:border-outline sm:grid-cols-[12rem_minmax(0,1fr)]"
                 >
-                  <Image src={logo.src} alt={name} width={logo.width} height={logo.height} unoptimized className="h-auto w-44" />
+                  <Image src={logo.src} alt={name} width={logo.width} height={logo.height} unoptimized className="h-auto w-44 dark:invert" />
                   <span className="text-lg leading-relaxed">{description}</span>
                 </a>
               </li>
@@ -56,7 +56,7 @@ export default function CommercialSupportPage() {
             </h2>
             <div className="max-w-2xl space-y-5 leading-relaxed">
               <p>To be listed, a vendor must:</p>
-              <ol className="list-decimal space-y-3 pl-6 marker:font-semibold marker:text-ocean">
+              <ol className="list-decimal space-y-3 pl-6 marker:font-semibold marker:text-accent">
                 {CRITERIA.map((criterion) => (
                   <li key={criterion} className="pl-2">
                     {criterion}

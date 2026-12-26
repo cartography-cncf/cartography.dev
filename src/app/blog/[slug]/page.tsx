@@ -66,18 +66,18 @@ export default async function BlogPostPage({ params }: Props) {
         <article>
           <header className="bg-sea">
             <div className="mx-auto max-w-3xl px-5 pb-6 pt-8 sm:px-8 sm:pt-12">
-              <Link href="/blog" className="inline-flex items-center gap-2 font-medium text-ocean-deep hover:underline">
+              <Link href="/blog" className="inline-flex items-center gap-2 font-medium text-accent-deep hover:underline">
                 <ArrowLeft size={18} weight="bold" aria-hidden />
                 All posts
               </Link>
               <h1 className="mt-6 text-[2.5rem] leading-[1.05] tracking-[-0.01em] sm:text-5xl">{post.title}</h1>
-              <p className="mt-5 text-navy">
+              <p className="mt-5 text-ink">
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                 {post.author && (
                   <>
                     {" by "}
                     {post.authorUrl ? (
-                      <a href={post.authorUrl} className="link !text-ocean-deep">
+                      <a href={post.authorUrl} className="link !text-accent-deep">
                         {post.author}
                       </a>
                     ) : (

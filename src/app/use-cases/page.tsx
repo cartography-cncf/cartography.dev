@@ -34,7 +34,7 @@ export default function UseCasesPage() {
                 </h2>
                 <p className="lede mt-2">{summary}</p>
               </div>
-              <div className="text-ocean lg:justify-self-end">
+              <div className="text-accent lg:justify-self-end">
                 <Trail stops={path} />
               </div>
             </li>

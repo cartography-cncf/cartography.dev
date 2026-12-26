@@ -26,7 +26,7 @@ export default function IntegrationsPage() {
               <a
                 key={slug}
                 href={`#${slug}`}
-                className="rounded-full border-2 border-navy bg-paper px-4 py-1.5 font-medium transition-colors hover:bg-land"
+                className="rounded-full border-2 border-outline bg-paper px-4 py-1.5 font-medium transition-colors hover:bg-land"
               >
                 {title}
               </a>
@@ -40,7 +40,7 @@ export default function IntegrationsPage() {
                 <h2 id={`${slug}-title`} className="text-3xl leading-tight">
                   {title}
                 </h2>
-                <p className="mt-2 leading-relaxed text-navy-soft">{description}</p>
+                <p className="mt-2 leading-relaxed text-ink-soft">{description}</p>
               </div>
               <ul className="grid grid-cols-1 content-start gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {integrations.map((integration) => (

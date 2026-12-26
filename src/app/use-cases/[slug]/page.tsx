@@ -60,9 +60,9 @@ export default function UseCasePage({ params }: Props) {
           <h2 className="h-section max-w-3xl">{useCase.title}</h2>
           <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-3">
             {useCase.points.map(({ title, body }) => (
-              <div key={title} className="border-t-[3px] border-navy pt-5">
+              <div key={title} className="border-t-[3px] border-outline pt-5">
                 <h3 className="text-2xl">{title}</h3>
-                <p className="mt-2 leading-relaxed text-navy-soft">{body}</p>
+                <p className="mt-2 leading-relaxed text-ink-soft">{body}</p>
               </div>
             ))}
           </div>
@@ -74,12 +74,12 @@ export default function UseCasePage({ params }: Props) {
           </h2>
           <div className="mt-8 space-y-6">
             {useCase.queries.map(({ question, cypher, note }) => (
-              <div key={question} className="grid grid-cols-1 overflow-hidden rounded-2xl border-[2.5px] border-navy lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <div key={question} className="grid grid-cols-1 overflow-hidden rounded-2xl border-[2.5px] border-outline lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                 <div className="bg-land p-7">
                   <h3 className="text-2xl leading-tight">{question}</h3>
                   <p className="mt-3 leading-relaxed">{note}</p>
                 </div>
-                <div className="flex flex-col justify-center bg-navy px-6 py-7 sm:px-8">
+                <div className="flex flex-col justify-center bg-panel px-6 py-7 sm:px-8">
                   <Cypher code={cypher} />
                 </div>
               </div>

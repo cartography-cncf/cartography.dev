@@ -64,9 +64,9 @@ const WALL = [
 const WALL_COLUMNS = 7;
 
 const USE_CASE_COLORS = [
-  "bg-land-deep text-navy",
+  "bg-land-deep text-ink",
   "bg-ocean text-white",
-  "bg-navy text-white",
+  "bg-panel text-white",
   "bg-tangerine text-navy",
 ];
 
@@ -177,7 +177,7 @@ export default async function HomePage() {
                   width={width}
                   height={height}
                   unoptimized={src.endsWith(".svg")}
-                  className={`w-auto opacity-75 mix-blend-multiply grayscale ${className}`}
+                  className={`w-auto opacity-75 mix-blend-multiply grayscale dark:mix-blend-screen dark:invert ${className}`}
                 />
               </li>
             ))}
@@ -204,12 +204,12 @@ export default async function HomePage() {
                   {i < STEPS.length - 1 && (
                     <span aria-hidden className="absolute bottom-1 left-[1.4rem] top-14 border-l-[3px] border-dashed border-coral" />
                   )}
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-navy bg-land-deep font-display text-2xl font-extrabold leading-none">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-outline bg-land-deep font-display text-2xl font-extrabold leading-none">
                     {i + 1}
                   </span>
                   <div className="min-w-0 pt-1.5">
                     <h3 className="text-2xl sm:text-[1.75rem]">{title}</h3>
-                    <p className="mb-4 mt-2 max-w-xl leading-relaxed text-navy-soft">{body}</p>
+                    <p className="mb-4 mt-2 max-w-xl leading-relaxed text-ink-soft">{body}</p>
                     <CopyCommand command={command} tone="navy" />
                   </div>
                 </li>
@@ -233,14 +233,14 @@ export default async function HomePage() {
               See every integration
             </Link>
           </div>
-          <div className="mt-10 rounded-2xl border-[2.5px] border-navy bg-sea p-2 sm:p-3">
-            <div aria-hidden className="hidden grid-cols-7 pb-1.5 pl-7 text-center text-sm font-semibold text-ocean-deep lg:grid">
+          <div className="mt-10 rounded-2xl border-[2.5px] border-outline bg-sea p-2 sm:p-3">
+            <div aria-hidden className="hidden grid-cols-7 pb-1.5 pl-7 text-center text-sm font-semibold text-accent-deep lg:grid">
               {Array.from({ length: WALL_COLUMNS }, (_, i) => (
                 <span key={i}>{String.fromCharCode(65 + i)}</span>
               ))}
             </div>
             <div className="flex">
-              <div aria-hidden className="hidden w-7 flex-col justify-around text-sm font-semibold text-ocean-deep lg:flex">
+              <div aria-hidden className="hidden w-7 flex-col justify-around text-sm font-semibold text-accent-deep lg:flex">
                 {Array.from({ length: wall.length / WALL_COLUMNS }, (_, i) => (
                   <span key={i}>{i + 1}</span>
                 ))}
@@ -282,7 +282,7 @@ export default async function HomePage() {
         </section>
 
         <section aria-labelledby="community" className="page pt-32">
-          <div className="dots grid grid-cols-1 gap-12 rounded-2xl border-[2.5px] border-navy bg-land p-7 sm:p-12 lg:grid-cols-2">
+          <div className="dots grid grid-cols-1 gap-12 rounded-2xl border-[2.5px] border-outline bg-land p-7 sm:p-12 lg:grid-cols-2">
             <div>
               <h2 id="community" className="h-section">
                 Join the crew
@@ -306,12 +306,12 @@ export default async function HomePage() {
                 <li key={title}>
                   <Link
                     href={href}
-                    className="flex items-center gap-4 rounded-xl border-2 border-navy bg-paper px-5 py-4 transition-colors hover:bg-sea-pale"
+                    className="flex items-center gap-4 rounded-xl border-2 border-outline bg-paper px-5 py-4 transition-colors hover:bg-sea-pale"
                   >
-                    <Icon size={28} weight="fill" className="shrink-0 text-ocean" aria-hidden />
+                    <Icon size={28} weight="fill" className="shrink-0 text-accent" aria-hidden />
                     <span>
                       <span className="block font-semibold">{title}</span>
-                      <span className="block text-navy-soft">{body}</span>
+                      <span className="block text-ink-soft">{body}</span>
                     </span>
                   </Link>
                 </li>
@@ -331,8 +331,8 @@ export default async function HomePage() {
           </div>
           <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
             {posts.map((post) => (
-              <li key={post.slug} className="border-t-[3px] border-navy pt-5">
-                <time dateTime={post.date} className="text-sm text-navy-soft">
+              <li key={post.slug} className="border-t-[3px] border-outline pt-5">
+                <time dateTime={post.date} className="text-sm text-ink-soft">
                   {formatDate(post.date)}
                 </time>
                 <h3 className="mt-2 text-2xl leading-tight">
@@ -340,7 +340,7 @@ export default async function HomePage() {
                     {post.title}
                   </Link>
                 </h3>
-                <p className="mt-3 leading-relaxed text-navy-soft">{post.summary}</p>
+                <p className="mt-3 leading-relaxed text-ink-soft">{post.summary}</p>
               </li>
             ))}
           </ul>
@@ -361,7 +361,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-3 max-w-lg text-lg leading-relaxed">
                 These companies offer commercial support for Cartography or products built on it.{" "}
-                <Link href="/commercial-support" className="link !text-ocean-deep">
+                <Link href="/commercial-support" className="link !text-accent-deep">
                   See how companies get listed
                 </Link>
                 .
@@ -372,9 +372,9 @@ export default async function HomePage() {
                 <li key={name}>
                   <a
                     href={website}
-                    className="flex h-24 w-64 items-center justify-center rounded-xl border-2 border-navy bg-paper transition-colors hover:bg-white"
+                    className="flex h-24 w-64 items-center justify-center rounded-xl border-2 border-outline bg-paper transition-colors hover:bg-surface"
                   >
-                    <Image src={logo.src} alt={name} width={logo.width} height={logo.height} unoptimized className="h-auto w-40" />
+                    <Image src={logo.src} alt={name} width={logo.width} height={logo.height} unoptimized className="h-auto w-40 dark:invert" />
                   </a>
                 </li>
               ))}

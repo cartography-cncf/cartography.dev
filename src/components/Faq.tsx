@@ -12,10 +12,10 @@ export function Faq({ items }: { items: { question: string; answer: ReactNode }[
               size={20}
               weight="bold"
               aria-hidden
-              className="shrink-0 text-ocean transition-transform group-open:rotate-45"
+              className="shrink-0 text-accent transition-transform group-open:rotate-45"
             />
           </summary>
-          <div className="max-w-2xl pb-6 leading-relaxed text-navy-soft">{answer}</div>
+          <div className="max-w-2xl pb-6 leading-relaxed text-ink-soft">{answer}</div>
         </details>
       ))}
     </div>

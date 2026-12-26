@@ -23,7 +23,7 @@ export function NavLinks({ variant }: { variant: "bar" | "menu" }) {
         const current = pathname === href || pathname.startsWith(`${href}/`);
         const style =
           variant === "bar"
-            ? `px-3 py-2 ${current ? "bg-white" : "hover:bg-white/70"}`
+            ? `px-3 py-2 ${current ? "bg-surface dark:bg-sea-deep" : "hover:bg-surface/70 dark:hover:bg-sea-deep/60"}`
             : `block px-4 py-3 text-lg ${current ? "bg-land" : "hover:bg-sea-pale"}`;
         return (
           <Link

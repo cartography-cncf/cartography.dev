@@ -29,7 +29,7 @@ export function IntegrationLink({ integration }: { integration: Integration }) {
   return (
     <a
       href={integrationDocsUrl(integration.id)}
-      className="flex items-center gap-3.5 rounded-xl border-2 border-rule bg-white px-4 py-3.5 font-medium transition-colors hover:border-navy hover:bg-land"
+      className="flex items-center gap-3.5 rounded-xl border-2 border-rule bg-surface px-4 py-3.5 font-medium transition-colors hover:border-outline hover:bg-land"
     >
       <IntegrationIcon integration={integration} size={26} />
       {integration.name}

@@ -29,7 +29,7 @@ export async function SiteHeader() {
           <a href={GITHUB_URL} className="btn btn-plain !px-3.5 !pb-2.5 !pt-2 !text-[0.95rem]">
             <GithubLogo size={20} weight="fill" aria-hidden />
             <span className="hidden sm:inline">GitHub</span>
-            <span className="flex items-center gap-1 text-navy-soft">
+            <span className="flex items-center gap-1 text-ink-soft">
               <Star size={15} weight="fill" className="text-tangerine" aria-hidden />
               {formatStars(stars)}
               <span className="sr-only">stars</span>
@@ -37,14 +37,14 @@ export async function SiteHeader() {
           </a>
           <details className="group xl:hidden">
             <summary
-              className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-white/70 [&::-webkit-details-marker]:hidden"
+              className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-surface/70 [&::-webkit-details-marker]:hidden"
               aria-label="Menu"
             >
               <List size={26} weight="bold" aria-hidden />
             </summary>
             <nav
               aria-label="Main"
-              className="absolute inset-x-5 top-[4.5rem] rounded-2xl border-[2.5px] border-navy bg-paper p-3 shadow-[0_6px_0_#14294F] sm:inset-x-8"
+              className="absolute inset-x-5 top-[4.5rem] rounded-2xl border-[2.5px] border-outline bg-paper p-3 shadow-[0_6px_0_rgb(var(--outline))] sm:inset-x-8"
             >
               <NavLinks variant="menu" />
             </nav>

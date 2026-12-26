@@ -1,15 +1,5 @@
-import Image from "next/image";
+import { ThemedLogo } from "./ThemedLogo";
 
 export function Logo({ className = "" }: { className?: string }) {
-  return (
-    <Image
-      src="/images/cartography-logo.svg"
-      alt="Cartography"
-      width={400}
-      height={100}
-      priority
-      unoptimized
-      className={className}
-    />
-  );
+  return <ThemedLogo name="cartography-logo" alt="Cartography" width={400} height={100} className={className} />;
 }

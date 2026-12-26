@@ -53,7 +53,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
 
   const processedContent = await remark()
     .use(remarkRehype)
-    .use(rehypePrettyCode, { theme: "github-light" })
+    .use(rehypePrettyCode, { theme: { light: "github-light", dark: "github-dark" }, keepBackground: false })
     .use(rehypeStringify)
     .process(content);
   const contentHtml = processedContent.toString();

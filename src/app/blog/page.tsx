@@ -28,7 +28,7 @@ export default function BlogPage() {
               key={post.slug}
               className="relative grid grid-cols-1 gap-x-12 gap-y-2 border-t-2 border-rule py-8 first:border-t-0 first:pt-0 md:grid-cols-[13rem_minmax(0,1fr)]"
             >
-              <div className="text-navy-soft md:pt-1.5">
+              <div className="text-ink-soft md:pt-1.5">
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                 {post.author && <p>{post.author}</p>}
               </div>
@@ -38,7 +38,7 @@ export default function BlogPage() {
                     {post.title}
                   </Link>
                 </h2>
-                {post.summary && <p className="mt-2 leading-relaxed text-navy-soft">{post.summary}</p>}
+                {post.summary && <p className="mt-2 leading-relaxed text-ink-soft">{post.summary}</p>}
               </div>
             </li>
           ))}

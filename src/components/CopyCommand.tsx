@@ -19,7 +19,7 @@ export function CopyCommand({ command, tone = "light" }: { command: string; tone
       onClick={() => navigator.clipboard.writeText(command).then(() => setCopied(true))}
       aria-label={`Copy command: ${command}`}
       className={`group flex max-w-full items-start gap-3 rounded-xl px-4 py-3 text-left font-mono text-sm leading-relaxed transition-colors ${
-        tone === "navy" ? "w-full justify-between bg-navy text-white hover:bg-navy-deep" : "bg-white/75 hover:bg-white"
+        tone === "navy" ? "w-full justify-between bg-panel text-white hover:bg-panel-deep" : "bg-surface/75 hover:bg-surface dark:bg-sea-deep/50 dark:hover:bg-sea-deep"
       }`}
     >
       <code className="min-w-0 overflow-x-auto whitespace-pre">{command}</code>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   CNCF_PROJECT_URL,
@@ -15,6 +14,7 @@ import {
 } from "@/lib/site";
 import { useCases } from "@/lib/use-cases";
 import { LogoPetals } from "./LogoPetals";
+import { ThemedLogo } from "./ThemedLogo";
 
 const COLUMNS = [
   {
@@ -56,7 +56,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-24">
       <div className="page">
-        <div className="flex flex-col items-start gap-5 border-t-2 border-dashed border-navy/20 py-12 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-5 border-t-2 border-dashed border-outline/20 py-12 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-lg">
           We are a{" "}
           <a href="https://www.cncf.io/" className="link">
@@ -65,19 +65,18 @@ export function SiteFooter() {
           sandbox project.
         </p>
         <a href={CNCF_PROJECT_URL} className="shrink-0 rounded-lg">
-          <Image
-            src="/images/cncf-logo.svg"
+          <ThemedLogo
+            name="cncf-logo"
             alt="Cloud Native Computing Foundation"
             width={414}
             height={73}
-            unoptimized
             className="h-auto w-64"
           />
         </a>
         </div>
       </div>
 
-      <div className="bg-navy text-white">
+      <div className="bg-footer text-white">
         <div className="page grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
             <svg viewBox="6 9 82 82" width={72} height={72} aria-hidden>

@@ -79,9 +79,9 @@ export default function CommunityPage() {
         <ul className="page grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
           {PLACES.map(({ icon: Icon, title, body, href, action }) => (
             <li key={title} className="flex flex-col items-start">
-              <Icon size={44} weight="fill" className="text-ocean" aria-hidden />
+              <Icon size={44} weight="fill" className="text-accent" aria-hidden />
               <h2 className="mt-4 text-3xl">{title}</h2>
-              <p className="mb-6 mt-2 flex-1 leading-relaxed text-navy-soft">{body}</p>
+              <p className="mb-6 mt-2 flex-1 leading-relaxed text-ink-soft">{body}</p>
               <a href={href} className="btn btn-plain">
                 {action}
               </a>
@@ -89,7 +89,7 @@ export default function CommunityPage() {
           ))}
         </ul>
 
-        <p className="page pt-10 text-navy-soft">
+        <p className="page pt-10 text-ink-soft">
           Missed a meeting? Read the{" "}
           <a href={MINUTES_URL} className="link">
             minutes
@@ -116,7 +116,7 @@ export default function CommunityPage() {
                     {title}
                   </a>
                 </h3>
-                <p className="mt-1 text-navy-soft">{body}</p>
+                <p className="mt-1 text-ink-soft">{body}</p>
               </li>
             ))}
           </ul>

@@ -4,15 +4,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Sampled from the Cartography logo; "sea" and "paper" are the map's own grounds.
-        paper: "#FFFEFD",
-        sea: { DEFAULT: "#DCEEF2", deep: "#BBDCE5", pale: "#EFF7F9" },
-        land: { DEFAULT: "#FCEBCB", deep: "#FAE2B6" },
-        navy: { DEFAULT: "#14294F", deep: "#0E1D3A", soft: "#4B5B7A" },
-        ocean: { DEFAULT: "#207495", deep: "#175A75" },
-        coral: { DEFAULT: "#DF3B26", deep: "#B92C1A" },
+        // These follow the theme. Their values are in src/app/globals.css.
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        sea: { DEFAULT: "rgb(var(--sea) / <alpha-value>)", deep: "rgb(var(--sea-deep) / <alpha-value>)", pale: "rgb(var(--sea-pale) / <alpha-value>)" },
+        land: { DEFAULT: "rgb(var(--land) / <alpha-value>)", deep: "rgb(var(--land-deep) / <alpha-value>)" },
+        ink: { DEFAULT: "rgb(var(--ink) / <alpha-value>)", soft: "rgb(var(--ink-soft) / <alpha-value>)" },
+        outline: "rgb(var(--outline) / <alpha-value>)",
+        rule: "rgb(var(--rule) / <alpha-value>)",
+        panel: { DEFAULT: "rgb(var(--panel) / <alpha-value>)", deep: "rgb(var(--panel-deep) / <alpha-value>)" },
+        footer: "rgb(var(--footer) / <alpha-value>)",
+        accent: { DEFAULT: "rgb(var(--accent) / <alpha-value>)", deep: "rgb(var(--accent-deep) / <alpha-value>)" },
+        // Logo colors, the same in both themes.
+        navy: "#14294F",
+        ocean: "#207495",
+        coral: "#DF3B26",
         tangerine: "#F2743A",
-        rule: "#DDE3EA",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

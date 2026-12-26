@@ -18,7 +18,7 @@ export default function NotFound() {
           <div className="page flex flex-col items-center pb-10 pt-20 text-center">
             <svg viewBox="0 0 240 90" width={280} aria-hidden fill="none" strokeLinecap="round">
               <path d="M8 70C50 10 90 90 130 46S180 20 204 38" stroke="#DF3B26" strokeWidth={6} strokeDasharray="13 12" />
-              <text x={208} y={62} fontSize={54} fontWeight={800} fill="#14294F" className="font-display">
+              <text x={208} y={62} fontSize={54} fontWeight={800} fill="currentColor" className="font-display">
                 ?
               </text>
             </svg>

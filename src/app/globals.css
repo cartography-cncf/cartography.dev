@@ -3,13 +3,71 @@
 @tailwind utilities;
 
 @layer base {
+  /* Every color that changes between themes, as RGB channels so that Tailwind can add opacity. */
+  :root {
+    color-scheme: light dark;
+    --paper: 255 254 253;
+    --surface: 255 255 255;
+    --sea: 220 238 242;
+    --sea-deep: 187 220 229;
+    --sea-pale: 239 247 249;
+    --land: 252 235 203;
+    --land-deep: 250 226 182;
+    --ink: 20 41 79;
+    --ink-soft: 75 91 122;
+    --outline: 20 41 79;
+    --rule: 221 227 234;
+    --panel: 20 41 79;
+    --panel-deep: 14 29 58;
+    --footer: 20 41 79;
+    --accent: 32 116 149;
+    --accent-deep: 23 90 117;
+    --halo: 255 254 253;
+    --route: 223 59 38;
+    --ring-1: 205 230 236;
+    --ring-2: 191 223 231;
+    --ring-3: 169 211 222;
+    --shallows: 203 229 236;
+    --sea-text: 46 108 131;
+    --btn-edge: 213 221 230;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: 11 23 48;
+      --surface: 21 38 71;
+      --sea: 14 42 63;
+      --sea-deep: 36 80 104;
+      --sea-pale: 27 49 85;
+      --land: 52 66 95;
+      --land-deep: 60 75 104;
+      --ink: 245 236 218;
+      --ink-soft: 174 187 210;
+      --outline: 108 134 174;
+      --rule: 43 62 98;
+      --panel: 24 44 82;
+      --panel-deep: 33 56 102;
+      --footer: 7 15 33;
+      --accent: 132 203 226;
+      --accent-deep: 165 219 236;
+      --halo: 11 23 48;
+      --route: 255 106 82;
+      --ring-1: 22 58 81;
+      --ring-2: 29 71 95;
+      --ring-3: 43 96 121;
+      --shallows: 23 61 84;
+      --sea-text: 140 195 214;
+      --btn-edge: 12 26 54;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
 
   body {
-    @apply bg-paper font-sans text-navy antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
   }
 
   h1,
@@ -29,7 +87,7 @@
   }
 
   ::selection {
-    @apply bg-land-deep text-navy;
+    @apply bg-land-deep text-ink;
   }
 }
 
@@ -47,16 +105,16 @@
   }
 
   .lede {
-    @apply text-lg leading-relaxed text-navy-soft;
+    @apply text-lg leading-relaxed text-ink-soft;
   }
 
   .link {
-    @apply font-medium text-ocean underline decoration-ocean/40 decoration-2 underline-offset-4 transition-colors hover:text-ocean-deep hover:decoration-ocean-deep;
+    @apply font-medium text-accent underline decoration-accent/40 decoration-2 underline-offset-4 transition-colors hover:text-accent-deep hover:decoration-accent-deep;
   }
 
   /* A button with a thick bottom edge that sinks when you press it. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border-2 border-navy px-5 pb-3 pt-2.5 text-base font-semibold;
+    @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border-2 border-outline px-5 pb-3 pt-2.5 text-base font-semibold;
     box-shadow: inset 0 -4px 0 var(--edge);
     transition: box-shadow 90ms, padding 90ms, background-color 120ms;
   }
@@ -72,12 +130,12 @@
   }
 
   .btn-plain {
-    --edge: #d5dde6;
-    @apply bg-white text-navy hover:bg-sea-pale;
+    --edge: rgb(var(--btn-edge));
+    @apply bg-surface text-ink hover:bg-sea-pale;
   }
 
   .dots {
-    background-image: radial-gradient(rgb(20 41 79 / 0.13) 1px, transparent 1.25px);
+    background-image: radial-gradient(rgb(var(--ink) / 0.13) 1px, transparent 1.25px);
     background-size: 20px 20px;
   }
 
@@ -210,7 +268,7 @@
 /* ---------- Blog posts ---------- */
 .prose {
   overflow-wrap: anywhere;
-  @apply text-[1.0625rem] leading-[1.75] text-navy;
+  @apply text-[1.0625rem] leading-[1.75] text-ink;
 }
 
 .prose > * + * {
@@ -231,7 +289,7 @@
 }
 
 .prose a {
-  @apply font-medium text-ocean underline decoration-ocean/40 decoration-2 underline-offset-4 hover:decoration-ocean-deep;
+  @apply font-medium text-accent underline decoration-accent/40 decoration-2 underline-offset-4 hover:decoration-accent-deep;
   overflow-wrap: anywhere;
 }
 
@@ -240,7 +298,7 @@
 }
 
 .prose ol {
-  @apply list-decimal pl-6 marker:font-semibold marker:text-navy-soft;
+  @apply list-decimal pl-6 marker:font-semibold marker:text-ink-soft;
 }
 
 .prose li + li {
@@ -256,7 +314,17 @@
 }
 
 .prose pre {
-  @apply overflow-x-auto rounded-xl border-2 border-navy/10 bg-sea-pale py-4 font-mono text-sm leading-relaxed;
+  @apply overflow-x-auto rounded-xl border-2 border-outline/10 bg-sea-pale py-4 font-mono text-sm leading-relaxed;
+}
+
+.prose pre code span {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose pre code span {
+    color: var(--shiki-dark);
+  }
 }
 
 .prose pre code {
@@ -272,11 +340,12 @@
 }
 
 .prose hr {
-  @apply my-10 border-t-2 border-dashed border-navy/20;
+  @apply my-10 border-t-2 border-dashed border-outline/20;
 }
 
 .prose img {
-  @apply rounded-xl border-2 border-navy/10;
+  /* Some diagrams are transparent with dark text. */
+  @apply bg-white rounded-xl border-2 border-outline/10;
 }
 
 .prose table {
