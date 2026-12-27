@@ -29,7 +29,7 @@ export async function SiteHeader() {
           <a href={GITHUB_URL} className="btn btn-plain !px-3.5 !pb-2.5 !pt-2 !text-[0.95rem]">
             <GithubLogo size={20} weight="fill" aria-hidden />
             <span className="hidden sm:inline">GitHub</span>
-            <span className="flex items-center gap-1 text-ink-soft">
+            <span className="flex items-center gap-1 text-ink-soft max-[359px]:sr-only">
               <Star size={15} weight="fill" className="text-tangerine" aria-hidden />
               {formatStars(stars)}
               <span className="sr-only">stars</span>

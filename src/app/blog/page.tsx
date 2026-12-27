@@ -21,24 +21,25 @@ export default function BlogPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <PageHero title="The Cartography blog" intro={description} />
-        <ul className="page pt-8">
+        <PageHero title="Cartography blog" intro={description} />
+        <ul className="page pt-4 sm:pt-8">
           {getAllPosts().map((post) => (
             <li
               key={post.slug}
-              className="relative grid grid-cols-1 gap-x-12 gap-y-2 border-t-2 border-rule py-8 first:border-t-0 first:pt-0 md:grid-cols-[13rem_minmax(0,1fr)]"
+              className="relative grid grid-cols-1 gap-x-12 gap-y-3 border-t-2 border-rule py-6 md:py-8 first:border-t-0 first:pt-0 md:grid-cols-[13rem_minmax(0,1fr)]"
             >
-              <div className="text-ink-soft md:pt-1.5">
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
-                {post.author && <p>{post.author}</p>}
-              </div>
               <div className="max-w-3xl">
-                <h2 className="text-3xl leading-tight">
+                <h2 className="text-2xl leading-tight md:text-3xl md:leading-tight">
                   <Link href={`/blog/${post.slug}`} className="underline-offset-4 after:absolute after:inset-0 hover:underline">
                     {post.title}
                   </Link>
                 </h2>
                 {post.summary && <p className="mt-2 leading-relaxed text-ink-soft">{post.summary}</p>}
+              </div>
+              <div className="flex flex-wrap justify-between gap-x-4 text-sm text-ink-soft md:order-first md:block md:pt-1.5 md:text-base">
+                {post.author && <p className="font-medium text-ink md:hidden">{post.author}</p>}
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.author && <p className="hidden md:block">{post.author}</p>}
               </div>
             </li>
           ))}

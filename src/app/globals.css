@@ -153,9 +153,9 @@
 
   /* Dissolves the section above into the one below. Set the color with text-*. */
   .dither {
-    @apply block h-24 w-full bg-current;
-    -webkit-mask: url("/images/dither.svg") repeat-x top left / 16px 96px;
-    mask: url("/images/dither.svg") repeat-x top left / 16px 96px;
+    @apply block h-12 w-full bg-current sm:h-24;
+    -webkit-mask: url("/images/dither.svg") repeat-x top left / auto 100%;
+    mask: url("/images/dither.svg") repeat-x top left / auto 100%;
   }
 
   .icon-mask {

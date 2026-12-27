@@ -5,9 +5,9 @@ export function PageHero({ title, intro, children }: { title: string; intro: Rea
   return (
     <>
       <div className="bg-sea">
-        <div className="page pb-6 pt-10 sm:pt-16">
+        <div className="page pb-4 pt-6 sm:pb-6 sm:pt-16">
           <h1 className="h-page max-w-4xl">{title}</h1>
-          <div className="mt-5 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">{intro}</div>
+          <div className="mt-4 max-w-2xl sm:mt-5 text-lg leading-relaxed text-ink sm:text-xl">{intro}</div>
           {children && <div className="mt-8">{children}</div>}
         </div>
       </div>
