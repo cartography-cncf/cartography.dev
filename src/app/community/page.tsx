@@ -3,6 +3,7 @@ import { CalendarBlank, ChatsCircle, SlackLogo } from "@phosphor-icons/react/dis
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteLink } from "@/components/SiteLink";
 import {
   CONTRIBUTING_URL,
   DISCUSSIONS_URL,
@@ -38,13 +39,13 @@ const PLACES = [
     body: (
       <>
         Bring a topic or just listen in. Past{" "}
-        <a href={MINUTES_URL} className="link">
+        <SiteLink href={MINUTES_URL} className="link">
           minutes
-        </a>{" "}
+        </SiteLink>{" "}
         and{" "}
-        <a href={RECORDINGS_URL} className="link">
+        <SiteLink href={RECORDINGS_URL} className="link">
           recordings
-        </a>{" "}
+        </SiteLink>{" "}
         are public.
       </>
     ),
@@ -94,9 +95,9 @@ export default function CommunityPage() {
               <Icon size={44} weight="fill" className="text-accent" aria-hidden />
               <h2 className="mt-4 text-3xl">{title}</h2>
               <p className="mb-6 mt-2 flex-1 leading-relaxed text-ink-soft">{body}</p>
-              <a href={href} className="btn btn-plain">
+              <SiteLink href={href} className="btn btn-plain">
                 {action}
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ul>
@@ -112,9 +113,9 @@ export default function CommunityPage() {
             {CONTRIBUTIONS.map(({ href, title, body }) => (
               <li key={title} className="relative py-6">
                 <h3 className="text-2xl">
-                  <a href={href} className="underline decoration-accent/40 decoration-2 underline-offset-4 after:absolute after:inset-0 hover:decoration-accent">
+                  <SiteLink href={href} className="underline decoration-accent/40 decoration-2 underline-offset-4 after:absolute after:inset-0 hover:decoration-accent">
                     {title}
-                  </a>
+                  </SiteLink>
                 </h3>
                 <p className="mt-1 text-ink-soft">{body}</p>
               </li>
@@ -129,9 +130,9 @@ export default function CommunityPage() {
             </h2>
             <p className="mt-3 leading-relaxed">
               Please don&apos;t open a public issue. Follow the steps in the{" "}
-              <a href={SECURITY_URL} className="link !text-accent-deep">
+              <SiteLink href={SECURITY_URL} className="link !text-accent-deep">
                 security policy
-              </a>
+              </SiteLink>
               .
             </p>
           </section>

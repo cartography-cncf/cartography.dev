@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteLink } from "@/components/SiteLink";
 import { Trail } from "@/components/Trail";
 import { getIntegrations } from "@/lib/integrations";
 import { INSTALL_URL, RULES_URL, SITE_URL, pageMetadata } from "@/lib/site";
@@ -94,9 +95,9 @@ export default function UseCasePage({ params }: Props) {
               </h2>
               <p className="lede mt-4">
                 {useCase.rule.body} The{" "}
-                <a href={RULES_URL} className="link">
+                <SiteLink href={RULES_URL} className="link">
                   rules documentation
-                </a>{" "}
+                </SiteLink>{" "}
                 lists them all.
               </p>
             </div>
@@ -132,9 +133,9 @@ export default function UseCasePage({ params }: Props) {
         <section className="page pt-24">
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-sea p-8 sm:p-10 md:flex-row md:items-center">
             <h2 className="text-3xl sm:text-4xl">Try it on your own infrastructure</h2>
-            <a href={INSTALL_URL} className="btn btn-primary shrink-0">
+            <SiteLink href={INSTALL_URL} className="btn btn-primary shrink-0">
               Get started
-            </a>
+            </SiteLink>
           </div>
         </section>
       </main>

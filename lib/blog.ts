@@ -5,6 +5,7 @@ import { remark } from "remark";
 import remarkRehype from "remark-rehype";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
+import { rehypeExternalLinks } from "./rehype-external-links";
 
 const blogDirectory = path.join(process.cwd(), "content/blog");
 
@@ -54,6 +55,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
   const processedContent = await remark()
     .use(remarkRehype)
     .use(rehypePrettyCode, { theme: { light: "github-light", dark: "github-dark" }, keepBackground: false })
+    .use(rehypeExternalLinks)
     .use(rehypeStringify)
     .process(content);
   const contentHtml = processedContent.toString();

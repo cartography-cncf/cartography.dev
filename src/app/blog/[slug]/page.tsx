@@ -5,6 +5,7 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteLink } from "@/components/SiteLink";
 import { getAllPostSlugs, getPostBySlug, getPostMeta } from "@/lib/blog";
 import { formatDate } from "@/lib/dates";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -77,9 +78,9 @@ export default async function BlogPostPage({ params }: Props) {
                   <>
                     {" by "}
                     {post.authorUrl ? (
-                      <a href={post.authorUrl} className="link !text-accent-deep">
+                      <SiteLink href={post.authorUrl} className="link !text-accent-deep">
                         {post.author}
-                      </a>
+                      </SiteLink>
                     ) : (
                       post.author
                     )}

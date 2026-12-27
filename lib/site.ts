@@ -52,3 +52,7 @@ export function pageMetadata({
     },
   };
 }
+
+export function isExternal(href: string): boolean {
+  return /^https?:/.test(href) && new URL(href).host !== new URL(SITE_URL).host;
+}

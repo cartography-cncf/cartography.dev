@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   CNCF_PROJECT_URL,
   CONTRIBUTING_URL,
@@ -15,6 +14,7 @@ import {
 import { useCases } from "@/lib/use-cases";
 import { LogoPetals } from "./LogoPetals";
 import { ThemedLogo } from "./ThemedLogo";
+import { SiteLink } from "./SiteLink";
 
 const COLUMNS = [
   {
@@ -59,12 +59,12 @@ export function SiteFooter() {
         <div className="flex flex-col items-start gap-5 border-t-2 border-dashed border-outline/20 py-12 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-lg">
           We are a{" "}
-          <a href="https://www.cncf.io/" className="link">
+          <SiteLink href="https://www.cncf.io/" className="link">
             Cloud Native Computing Foundation
-          </a>{" "}
+          </SiteLink>{" "}
           sandbox project.
         </p>
-        <a href={CNCF_PROJECT_URL} className="shrink-0 rounded-lg">
+        <SiteLink href={CNCF_PROJECT_URL} className="shrink-0 rounded-lg">
           <ThemedLogo
             name="cncf-logo"
             alt="Cloud Native Computing Foundation"
@@ -72,7 +72,7 @@ export function SiteFooter() {
             height={73}
             className="h-auto w-64"
           />
-        </a>
+        </SiteLink>
         </div>
       </div>
 
@@ -94,9 +94,9 @@ export function SiteFooter() {
               <ul className="mt-3 space-y-2.5">
                 {column.links.map(({ href, label }) => (
                   <li key={label}>
-                    <Link href={href} className="text-white/75 underline-offset-4 hover:text-white hover:underline">
+                    <SiteLink href={href} className="text-white/75 underline-offset-4 hover:text-white hover:underline">
                       {label}
-                    </Link>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>
@@ -107,9 +107,9 @@ export function SiteFooter() {
           <p>Copyright Cartography a Series of LF Projects, LLC</p>
           <p>
             For website terms of use, trademark policy and other project policies please see{" "}
-            <a href="https://lfprojects.org/policies/" className="underline underline-offset-4 hover:text-white">
+            <SiteLink href="https://lfprojects.org/policies/" className="underline underline-offset-4 hover:text-white">
               lfprojects.org/policies/
-            </a>
+            </SiteLink>
             .
           </p>
         </div>

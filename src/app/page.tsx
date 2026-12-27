@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Trail } from "@/components/Trail";
 import { HeroMap } from "@/components/map/HeroMap";
+import { SiteLink } from "@/components/SiteLink";
 import { getAllPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/dates";
 import { formatStars, getStars } from "@/lib/github";
@@ -153,9 +154,9 @@ export default async function HomePage() {
                 can query how they connect.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={INSTALL_URL} className="btn btn-primary">
+                <SiteLink href={INSTALL_URL} className="btn btn-primary">
                   Get started
-                </a>
+                </SiteLink>
                 <CopyCommand command="pip install cartography" />
               </div>
             </div>
@@ -193,9 +194,9 @@ export default async function HomePage() {
               <p className="lede mt-5">
                 You need Python, Docker, and AWS credentials with read access. Everything runs on your laptop.
               </p>
-              <a href={TUTORIAL_URL} className="btn btn-plain mt-7">
+              <SiteLink href={TUTORIAL_URL} className="btn btn-plain mt-7">
                 Follow the tutorial
-              </a>
+              </SiteLink>
             </div>
             <ol>
               {STEPS.map(({ title, body, command }, i) => (
@@ -246,13 +247,13 @@ export default async function HomePage() {
               <ul className="grid flex-1 grid-cols-3 gap-px overflow-hidden rounded-lg bg-sea-deep sm:grid-cols-4 lg:grid-cols-7">
                 {wall.map((integration, i) => (
                   <li key={integration.id} className={i >= 16 ? "hidden lg:block" : i >= 12 ? "hidden sm:block" : undefined}>
-                    <a
+                    <SiteLink
                       href={integrationDocsUrl(integration.id)}
                       className="flex h-full flex-col items-center gap-3 bg-paper px-2 py-5 lg:py-7 text-center text-sm font-medium transition-colors hover:bg-land"
                     >
                       <IntegrationIcon integration={integration} size={34} />
                       {integration.name}
-                    </a>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>
@@ -303,7 +304,7 @@ export default async function HomePage() {
                 { href: "/community", icon: GithubLogo, title: "Make your first contribution", body: "Guides for new contributors" },
               ].map(({ href, icon: Icon, title, body }) => (
                 <li key={title}>
-                  <Link
+                  <SiteLink
                     href={href}
                     className="group flex items-center gap-5 rounded-lg py-5"
                   >
@@ -312,7 +313,7 @@ export default async function HomePage() {
                       <span className="block text-lg font-semibold underline-offset-4 group-hover:underline">{title}</span>
                       <span className="block">{body}</span>
                     </span>
-                  </Link>
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -369,12 +370,12 @@ export default async function HomePage() {
             <ul className="flex flex-wrap gap-3 lg:justify-end">
               {vendors.map(({ name, logo, website }) => (
                 <li key={name}>
-                  <a
+                  <SiteLink
                     href={website}
                     className="flex h-24 w-64 items-center justify-center rounded-xl border-2 border-outline bg-paper transition-colors hover:bg-surface"
                   >
                     <Image src={logo.src} alt={name} width={logo.width} height={logo.height} unoptimized className="h-auto w-40 dark:invert" />
-                  </a>
+                  </SiteLink>
                 </li>
               ))}
             </ul>

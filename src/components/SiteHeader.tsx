@@ -4,6 +4,7 @@ import { formatStars, getStars } from "@/lib/github";
 import { GITHUB_URL } from "@/lib/site";
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
+import { SiteLink } from "./SiteLink";
 
 export async function SiteHeader() {
   const stars = await getStars();
@@ -26,7 +27,7 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={GITHUB_URL} className="btn btn-plain !px-3.5 !pb-2.5 !pt-2 !text-[0.95rem]">
+          <SiteLink href={GITHUB_URL} className="btn btn-plain !px-3.5 !pb-2.5 !pt-2 !text-[0.95rem]">
             <GithubLogo size={20} weight="fill" aria-hidden />
             <span className="hidden sm:inline">GitHub</span>
             <span className="flex items-center gap-1 text-ink-soft max-[359px]:sr-only">
@@ -34,7 +35,7 @@ export async function SiteHeader() {
               {formatStars(stars)}
               <span className="sr-only">stars</span>
             </span>
-          </a>
+          </SiteLink>
           <details className="group xl:hidden">
             <summary
               className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-surface/70 [&::-webkit-details-marker]:hidden"

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { integrationDocsUrl, type Integration } from "@/lib/integrations";
+import { SiteLink } from "./SiteLink";
 
 export function IntegrationIcon({ integration, size }: { integration: Integration; size: number }) {
   if (!integration.hasIcon) {
@@ -27,12 +28,12 @@ export function IntegrationIcon({ integration, size }: { integration: Integratio
 /** Icon and name in a row, linked to the module's docs. */
 export function IntegrationLink({ integration }: { integration: Integration }) {
   return (
-    <a
+    <SiteLink
       href={integrationDocsUrl(integration.id)}
       className="flex items-center gap-3.5 rounded-xl border-2 border-rule bg-surface px-4 py-3.5 font-medium transition-colors hover:border-outline hover:bg-land"
     >
       <IntegrationIcon integration={integration} size={26} />
       {integration.name}
-    </a>
+    </SiteLink>
   );
 }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteLink } from "@/components/SiteLink";
 import { pageMetadata } from "@/lib/site";
 import { vendors } from "@/lib/vendors";
 
@@ -31,21 +32,21 @@ export default function CommercialSupportPage() {
         <div className="page pt-6">
           <p className="text-ink-soft">
             Vendors are listed alphabetically. Cartography follows the{" "}
-            <a href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="link">
+            <SiteLink href="https://contribute.cncf.io/maintainers/community/vendor-neutrality/" className="link">
               CNCF vendor neutrality policy
-            </a>
+            </SiteLink>
             .
           </p>
           <ul className="mt-6 space-y-4">
             {vendors.map(({ name, logo, description, website }) => (
               <li key={name}>
-                <a
+                <SiteLink
                   href={website}
                   className="grid grid-cols-1 items-center gap-x-10 gap-y-5 rounded-2xl border-2 border-rule bg-surface p-8 transition-colors hover:border-outline sm:grid-cols-[12rem_minmax(0,1fr)]"
                 >
                   <Image src={logo.src} alt={name} width={logo.width} height={logo.height} unoptimized className="h-auto w-44 dark:invert" />
                   <span className="text-lg leading-relaxed">{description}</span>
-                </a>
+                </SiteLink>
               </li>
             ))}
           </ul>
@@ -65,16 +66,16 @@ export default function CommercialSupportPage() {
               </ol>
               <p>
                 To apply, open two pull requests: one that adds your company to{" "}
-                <a
+                <SiteLink
                   href="https://github.com/cartography-cncf/cartography.dev/blob/main/lib/vendors.ts"
                   className="link"
                 >
                   the vendor list
-                </a>{" "}
+                </SiteLink>{" "}
                 and one that adds it to the{" "}
-                <a href="https://github.com/cartography-cncf/cartography#commercial-support" className="link">
+                <SiteLink href="https://github.com/cartography-cncf/cartography#commercial-support" className="link">
                   README
-                </a>
+                </SiteLink>
                 . Maintainers review each listing against these criteria. A listing may be removed if the vendor no
                 longer meets them.
               </p>

@@ -2,6 +2,7 @@ import { IntegrationLink } from "@/components/IntegrationTile";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteLink } from "@/components/SiteLink";
 import { integrationCount, integrationGroups } from "@/lib/integrations";
 import { DOCS_URL, pageMetadata } from "@/lib/site";
 
@@ -57,9 +58,9 @@ export default function IntegrationsPage() {
               An integration is a Python module that reads a provider&apos;s API and loads the results into the graph. The guide
               walks you through writing one.
             </p>
-            <a href={`${DOCS_URL}dev/writing-intel-modules.html`} className="btn btn-primary mt-6">
+            <SiteLink href={`${DOCS_URL}dev/writing-intel-modules.html`} className="btn btn-primary mt-6">
               Write an integration
-            </a>
+            </SiteLink>
           </section>
         </div>
       </main>
