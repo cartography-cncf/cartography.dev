@@ -98,7 +98,7 @@ const FAQ = [
   {
     question: "Do I need to know Cypher?",
     answer:
-      "No. Give a coding agent such as Claude Code, Codex, or Cursor access to your Neo4j database, and it can write the Cypher and query the graph for you. The docs also have sample queries for every provider, and the built-in rules run without any Cypher.",
+      "No. Give a coding agent such as Claude Code, Codex, or Cursor access to your Neo4j database, and it can write the Cypher and query the graph for you. The docs also have sample queries for many providers.",
   },
 ];
 
