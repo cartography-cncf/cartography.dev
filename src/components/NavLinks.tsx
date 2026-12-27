@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { DOCS_URL } from "@/lib/site";
 
 const LINKS = [
-  { href: DOCS_URL, label: "Docs" },
+  // The docs are a separate site with their own header, so they open in a new tab.
+  { href: DOCS_URL, label: "Docs", newTab: true },
   { href: "/integrations", label: "Integrations" },
   { href: "/use-cases", label: "Use cases" },
   { href: "/blog", label: "Blog" },
@@ -19,7 +20,7 @@ export function NavLinks({ variant }: { variant: "bar" | "menu" }) {
 
   return (
     <>
-      {LINKS.map(({ href, label }) => {
+      {LINKS.map(({ href, label, newTab }) => {
         const current = pathname === href || pathname.startsWith(`${href}/`);
         const style =
           variant === "bar"
@@ -29,10 +30,12 @@ export function NavLinks({ variant }: { variant: "bar" | "menu" }) {
           <Link
             key={href}
             href={href}
+            target={newTab ? "_blank" : undefined}
             aria-current={current ? (pathname === href ? "page" : "true") : undefined}
             className={`rounded-lg font-medium transition-colors ${style}`}
           >
             {label}
+            {newTab && <span className="sr-only"> (opens in a new tab)</span>}
           </Link>
         );
       })}
