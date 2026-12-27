@@ -107,6 +107,8 @@ function Scenery({ route }: { route: Route }) {
 
       {/* Compass rose, made from the logo */}
       <g transform="translate(784 84)" className={onPhones(735, 18, 833, 133)}>
+        {/* Drawn first so that the ring covers its base and it doesn't poke into the dial. */}
+        <path d="M-10-42L0-66l10 24z" fill="#DF3B26" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
         <circle r={47} fill="rgb(var(--compass))" stroke={INK} strokeWidth={2.5} />
         <path
           d="M0-41v7M0 41v-7M41 0h-7M-41 0h7M29-29l-4 4M-29 29l4-4M29 29l-4-4M-29-29l4 4"
@@ -121,7 +123,6 @@ function Scenery({ route }: { route: Route }) {
           </g>
           <LogoPetals />
         </g>
-        <path d="M-9-44L0-64l9 20q-9-4-18 0z" fill="#DF3B26" stroke={INK} strokeWidth={2.25} strokeLinejoin="round" />
       </g>
     </>
   );
