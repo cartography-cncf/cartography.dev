@@ -89,7 +89,7 @@ const FAQ = [
   },
   {
     question: "Where does my data go?",
-    answer: "Into the Neo4j database that you run.",
+    answer: "It stays in your own Neo4j database. Cartography has no telemetry and never sends your data to the project.",
   },
   {
     question: "Do I need to know Cypher?",
