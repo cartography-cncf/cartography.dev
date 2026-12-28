@@ -55,7 +55,7 @@ export default function IntegrationsPage() {
           <section className="rounded-2xl bg-land p-8 sm:p-10">
             <h2 className="text-3xl">Missing one?</h2>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed">
-              An integration is a Python module that loads a provider&apos;s data into the graph.
+              Write a Python module that loads the provider&apos;s data into the graph. The guide walks you through it.
             </p>
             <SiteLink href={`${DOCS_URL}dev/writing-intel-modules.html`} className="btn btn-primary mt-6">
               Write an integration
