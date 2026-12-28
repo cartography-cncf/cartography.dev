@@ -6,5 +6,13 @@
 
 - [Documentation](https://docs.cartography.dev/): Installation, configuration, supported integrations, and development guides.
 - [GitHub repository](https://github.com/cartography-cncf/cartography): Source code, releases, issues, and contribution guidelines.
+- [Integrations](https://cartography.dev/integrations): Every platform that Cartography maps, with links to setup steps and schemas.
 - [Blog](https://cartography.dev/blog): Project updates, technical articles, and community stories.
 - [Community](https://cartography.dev/community): Community meetings, Slack, security reporting, and commercial support.
+
+## Use cases
+
+- [Cloud asset inventory](https://cartography.dev/use-cases/cloud-asset-inventory): Query every asset and its relationships across clouds and SaaS.
+- [Attack path analysis](https://cartography.dev/use-cases/attack-path-analysis): Follow exposure, identity, and permissions from the internet to data.
+- [Cloud security posture](https://cartography.dev/use-cases/cloud-security-posture): Run CIS, SOC 2, ISO 27001, and NIST AI RMF rules against the graph.
+- [Vulnerability management](https://cartography.dev/use-cases/vulnerability-management): Trace CVEs to running containers and the repositories that built them.
