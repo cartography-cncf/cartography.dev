@@ -29,7 +29,7 @@ const PLACES = [
   {
     icon: SlackLogo,
     title: "Slack",
-    body: "Get help and talk with maintainers in #cartography on the CNCF workspace.",
+    body: "Get help in #cartography on the CNCF workspace.",
     href: SLACK_URL,
     action: "Join CNCF Slack",
   },
@@ -55,7 +55,7 @@ const PLACES = [
   {
     icon: ChatsCircle,
     title: "GitHub Discussions",
-    body: "Ask longer questions, propose ideas, and share what you built.",
+    body: "Ask questions, propose ideas, and share what you built.",
     href: DISCUSSIONS_URL,
     action: "Open Discussions",
   },
@@ -65,7 +65,7 @@ const CONTRIBUTIONS = [
   {
     href: `${GITHUB_URL}/issues`,
     title: "Pick up an issue",
-    body: "Fix a bug, improve the docs, or report something that looks wrong.",
+    body: "Fix a bug or improve the docs.",
   },
   {
     href: `${DOCS_URL}dev/writing-intel-modules.html`,
@@ -86,7 +86,7 @@ export default function CommunityPage() {
       <main id="main">
         <PageHero
           title="Get involved"
-          intro="Cartography is a CNCF Sandbox project. Talk to maintainers on Slack, come to the monthly meeting, or send a pull request."
+          intro="Talk to maintainers on Slack, come to the monthly meeting, or send a pull request."
         />
 
         <ul className="page pt-6 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
@@ -141,9 +141,9 @@ export default function CommunityPage() {
               Commercial support
             </h2>
             <p className="mt-3 leading-relaxed">
-              Companies that offer commercial support or products built on Cartography are listed on the{" "}
+              See the{" "}
               <Link href="/commercial-support" className="link !text-accent-deep">
-                commercial support page
+                companies that offer support or products built on Cartography
               </Link>
               .
             </p>

@@ -75,9 +75,9 @@ export default function UseCasePage({ params }: Props) {
           <div className="mt-8 space-y-6">
             {useCase.queries.map(({ question, cypher, note }) => (
               <div key={question} className="grid grid-cols-1 overflow-hidden rounded-2xl border-[2.5px] border-outline lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                <div className="bg-land p-7">
+                <div className="flex flex-col justify-center bg-land p-7">
                   <h3 className="text-2xl leading-tight">{question}</h3>
-                  <p className="mt-3 leading-relaxed">{note}</p>
+                  {note && <p className="mt-3 leading-relaxed">{note}</p>}
                 </div>
                 <div className="relative flex flex-col justify-center bg-panel px-6 py-7 sm:px-8">
                   <Cypher code={cypher} />

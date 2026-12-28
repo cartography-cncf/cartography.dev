@@ -45,19 +45,19 @@ const ADOPTERS = [
 const STEPS = [
   {
     title: "Start a Neo4j database",
-    body: "This runs Neo4j in Docker and accepts connections only from your machine.",
+    body: "This runs Neo4j in Docker. Only your machine can connect.",
     // NEO4J_AUTH=none turns off the password, so the ports stay on the loopback address.
     command:
       "docker run -d \\\n  -p 127.0.0.1:7474:7474 \\\n  -p 127.0.0.1:7687:7687 \\\n  -v data:/data \\\n  -e NEO4J_AUTH=none \\\n  neo4j:5-community",
   },
   {
     title: "Sync your infrastructure",
-    body: "Cartography reads your AWS account with the credentials in your shell, then writes what it finds to Neo4j.",
+    body: "Cartography reads your AWS account with the credentials in your shell.",
     command: "pip install cartography\ncartography \\\n  --neo4j-uri bolt://localhost:7687 \\\n  --selected-modules aws",
   },
   {
     title: "Explore the map",
-    body: "Open Neo4j Browser at localhost:7474 and run this query to see what's in your AWS account.",
+    body: "Open Neo4j Browser at localhost:7474 and run this query.",
     command: "MATCH p = (:AWSAccount)-[:RESOURCE]->()\nRETURN p LIMIT 50",
   },
 ];
@@ -81,25 +81,20 @@ const FAQ = [
   {
     question: "What is Cartography?",
     answer:
-      "Cartography is an open source Python tool that pulls assets from your cloud, identity, code, and SaaS providers and stores them, with the relationships between them, in a Neo4j graph database. Security and infrastructure teams use it for asset inventory, attack path analysis, and vulnerability management.",
-  },
-  {
-    question: "What does infrastructure mapping mean?",
-    answer:
-      "Infrastructure mapping records which systems you run and how they connect: which role a server uses, which image a container runs, and who can read a bucket.",
+      "Cartography is an open source Python tool that maps your cloud, identity, code, and SaaS assets in a Neo4j graph. Teams use it for asset inventory, attack path analysis, and vulnerability management.",
   },
   {
     question: "Is Cartography free?",
-    answer: "Yes. Cartography is free under the Apache 2.0 license.",
+    answer: "Yes, under the Apache 2.0 license.",
   },
   {
     question: "Where does my data go?",
-    answer: "Into the Neo4j database that you run. Cartography reads from your providers and writes to that database.",
+    answer: "Into the Neo4j database that you run.",
   },
   {
     question: "Do I need to know Cypher?",
     answer:
-      "No. Give a coding agent such as Claude Code, Codex, or Cursor access to your Neo4j database, and it can write the Cypher and query the graph for you. The docs also have sample queries for many providers.",
+      "No. Give a coding agent such as Claude Code, Codex, or Cursor access to your Neo4j database, and it can write the queries for you. The docs also have sample queries for many providers.",
   },
 ];
 
@@ -225,7 +220,7 @@ export default async function HomePage() {
                 {integrationCount} integrations
               </h2>
               <p className="lede mt-4">
-                They all write to the same graph, so one query can start at an Okta user and end at an S3 bucket.
+                One query can start at an Okta user and end at an S3 bucket.
               </p>
             </div>
             <Link href="/integrations" className="btn btn-plain self-start md:self-auto">

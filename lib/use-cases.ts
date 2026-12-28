@@ -1,7 +1,7 @@
 export interface UseCaseQuery {
   question: string;
   cypher: string;
-  note: string;
+  note?: string;
 }
 
 export interface UseCase {
@@ -31,21 +31,21 @@ export const useCases: UseCase[] = [
     description:
       "Build a cloud asset inventory across AWS, Azure, Google Cloud, Kubernetes, and SaaS with Cartography, an open source CNCF project. Query every asset and its relationships.",
     intro:
-      "Cartography records every asset it finds, with the account it belongs to, the network it sits in, and the identities that can use it. You search all of it with one query language.",
-    summary: "List every asset across your clouds and SaaS tools, along with its account, tags, and neighbors.",
+      "Cartography records each asset with its account, its network, and the identities that can use it.",
+    summary: "List every asset across your clouds and SaaS tools.",
     path: ["Account", "Network", "Database", "Tag"],
     points: [
       {
         title: "One place to look",
-        body: "Clouds, clusters, code hosts, identity providers, and devices land in one Neo4j database that you run.",
+        body: "Clouds, clusters, code, identities, and devices share one Neo4j database.",
       },
       {
         title: "Fresh on every sync",
-        body: "Each sync updates what changed and removes what is gone, so deleted assets don't linger.",
+        body: "Each sync updates what changed and removes what is gone.",
       },
       {
         title: "Shared labels",
-        body: "Shared labels such as Container, Image, and UserAccount let one query cover many providers.",
+        body: "Labels such as Container, Image, and UserAccount work across providers.",
       },
     ],
     queries: [
@@ -54,7 +54,6 @@ export const useCases: UseCase[] = [
         cypher: `MATCH (a:AWSAccount)-[:RESOURCE]->(db:AWSRDSInstance)
 WHERE db.storage_encrypted = false
 RETURN a.name, db.id`,
-        note: "Every AWS asset links to its account through RESOURCE, so results come back with the account attached.",
       },
       {
         question: "Which repositories use this package?",
@@ -69,12 +68,12 @@ RETURN r.name, d.version`,
       {
         question: "Does Cartography need agents on my hosts?",
         answer:
-          "No. Cartography reads provider APIs with read-only credentials that you supply, and writes the results to your Neo4j database.",
+          "No. Cartography reads provider APIs with read-only credentials that you supply.",
       },
       {
         question: "How often should I sync?",
         answer:
-          "Cartography runs as a command, so you choose. Many teams run it on a schedule, such as every few hours.",
+          "It's up to you. Many teams sync every few hours.",
       },
     ],
   },
@@ -85,21 +84,21 @@ RETURN r.name, d.version`,
     description:
       "Trace attack paths from the internet to your data with Cartography, an open source security graph. Query exposure, identity, and permissions across clouds with Cypher.",
     intro:
-      "An open port leads to an instance, the instance has a role, and the role can read a bucket. Cartography stores each of those links, so you can query the whole route.",
+      "An open port leads to an instance, the instance has a role, and the role can read a bucket. Cartography stores every link in that chain.",
     summary: "Follow the route from an open port or a stolen login to the data behind it.",
     path: ["Internet", "Security group", "Instance", "Role"],
     points: [
       {
         title: "Internet exposure",
-        body: "Cartography marks compute that the internet can reach, based on security groups, load balancers, and public addresses.",
+        body: "Find compute that the internet can reach through security groups, load balancers, and public addresses.",
       },
       {
         title: "Identity across systems",
-        body: "Follow a person from Okta through AWS IAM Identity Center to each role they can use.",
+        body: "Follow a person from Okta to each AWS role they can use.",
       },
       {
         title: "Permissions as edges",
-        body: "Evaluated permissions become relationships such as CAN_READ, so access is a step in the path.",
+        body: "Cartography evaluates permissions and stores them as relationships such as CAN_READ.",
       },
     ],
     queries: [
@@ -112,7 +111,6 @@ RETURN r.name, d.version`,
   <-[:MEMBER_OF_EC2_SECURITY_GROUP]-(i:AWSEC2Instance)
 WHERE i.exposed_internet = true
 RETURN path`,
-        note: "Returns the full path, so you can see the exact rule to change.",
       },
       {
         question: "Which people can read which buckets?",
@@ -121,7 +119,6 @@ RETURN path`,
   <-[:ALLOWED_BY]-(:AWSRole)
   -[:CAN_READ]->(:AWSS3Bucket)
 RETURN path LIMIT 50`,
-        note: "Crosses three systems in one query: the identity provider, IAM Identity Center, and S3.",
       },
     ],
     integrations: ["aws", "azure", "gcp", "okta", "microsoft", "kubernetes", "tailscale", "cloudflare"],
@@ -129,12 +126,12 @@ RETURN path LIMIT 50`,
       {
         question: "What is an attack path?",
         answer:
-          "An attack path is a chain of steps that leads from a starting point, such as an internet-facing server, to something valuable, such as customer data. Each step uses a relationship that already exists in your environment.",
+          "An attack path is a chain of steps from a starting point, such as an internet-facing server, to something valuable, such as customer data.",
       },
       {
         question: "Why use a graph database for attack paths?",
         answer:
-          "Paths have an unknown number of steps across different kinds of assets. Graph databases follow relationships directly, so a multi-step question stays one short query.",
+          "Graph databases follow relationships directly, so a question with many steps stays one short query.",
       },
     ],
   },
@@ -145,21 +142,21 @@ RETURN path LIMIT 50`,
     description:
       "Run CIS, SOC 2, ISO 27001, and NIST AI RMF checks against your own infrastructure graph with Cartography, open source software for cloud security posture management.",
     intro:
-      "Cartography ships with rules that query the graph for risky configuration. Every rule is a Cypher query in the open source repository, so you can see what it checks and why it fired.",
+      "Built-in rules find risky configuration. Each one is a Cypher query that you can read.",
     summary: "Run CIS, SOC 2, and ISO 27001 checks against the graph from your terminal.",
     path: ["Framework", "Rule", "Query", "Finding"],
     points: [
       {
         title: "Mapped to frameworks",
-        body: "Rules reference CIS benchmarks, SOC 2, ISO/IEC 27001, the DISA Okta STIG, and the NIST AI RMF.",
+        body: "Rules cover CIS, SOC 2, ISO/IEC 27001, the DISA Okta STIG, and the NIST AI RMF.",
       },
       {
         title: "Across providers",
-        body: "One rule for public object storage covers AWS, Google Cloud, Azure, and Scaleway.",
+        body: "The public object storage rule covers AWS, Google Cloud, Azure, and Scaleway.",
       },
       {
         title: "Easy to script",
-        body: "Rules run from the command line, so they fit into cron jobs and CI.",
+        body: "Run rules from the command line, a cron job, or CI.",
       },
     ],
     queries: [
@@ -174,18 +171,18 @@ RETURN a.name, b.name`,
     integrations: ["aws", "azure", "gcp", "kubernetes", "googleworkspace", "okta", "github", "scaleway"],
     rule: {
       command: "cartography-rules run object_storage_public",
-      body: "Run one rule, one framework, or everything. Use cartography-rules list to see what is available.",
+      body: "Run one rule, one framework, or everything.",
     },
     faq: [
       {
         question: "Is Cartography a CSPM?",
         answer:
-          "Cartography covers the core of cloud security posture management: it inventories cloud resources and checks their configuration against rules. It is a tool that you run and query yourself, not a hosted console.",
+          "It covers the core of one: it inventories cloud resources and checks their configuration against rules. You run it yourself, and it has no hosted console.",
       },
       {
         question: "Can I write my own rules?",
         answer:
-          "Yes. A rule is a Cypher query with a name, a description, and framework references. Add it to your own copy, or contribute it to the project.",
+          "Yes. A rule is a Cypher query with a name, a description, and framework references.",
       },
     ],
   },
@@ -196,21 +193,21 @@ RETURN a.name, b.name`,
     description:
       "Link findings from Trivy, Docker Scout, Semgrep, and other scanners to the images they affect, the containers that use them, and their source repositories.",
     intro:
-      "Scanners report on images and packages. Cartography connects those findings to the containers that use each image and the repository that built it.",
-    summary: "Find the containers that use an affected image, and the repository where the fix goes.",
+      "Cartography connects scanner findings to the containers that use each image and the repository that built it.",
+    summary: "Find the containers that use an affected image and the repository to fix.",
     path: ["CVE", "Package", "Image", "Container"],
     points: [
       {
         title: "Deployed images",
-        body: "Follow a CVE to the image, then to the containers that were running it at the last sync.",
+        body: "Follow a CVE to the image and the containers that ran it at the last sync.",
       },
       {
         title: "Known exploitation",
-        body: "CVE metadata flags vulnerabilities in CISA's Known Exploited Vulnerabilities catalog.",
+        body: "See which CVEs are in CISA's Known Exploited Vulnerabilities catalog.",
       },
       {
         title: "Back to the source",
-        body: "Image provenance links a container to its repository, and the repository to the people who can change it.",
+        body: "Trace a container to its repository and the people who can change it.",
       },
     ],
     queries: [
@@ -220,14 +217,12 @@ RETURN a.name, b.name`,
 MATCH (cve)-[:AFFECTS]->(:PackageVersion)
   -[:DEPLOYED]->(:Image)<-[:RESOLVED_IMAGE]-(c:Container)
 RETURN DISTINCT m.id, c.id`,
-        note: "Works across Kubernetes, ECS, and other container platforms, because Container and Image are shared labels.",
       },
       {
         question: "Which repository do I open the fix in?",
         cypher: `MATCH (c:Container)-[:RESOLVED_IMAGE]->(img:Image)
   -[:PACKAGED_FROM]->(repo:GitHubRepository)
 RETURN c.id, repo.name`,
-        note: "Connects a container to its repository through image provenance.",
       },
     ],
     integrations: ["trivy", "docker_scout", "semgrep", "syft", "github", "gitlab", "kubernetes", "aws"],
@@ -235,11 +230,11 @@ RETURN c.id, repo.name`,
       {
         question: "Does Cartography scan for vulnerabilities?",
         answer:
-          "No. Cartography reads results from scanners such as Trivy, Docker Scout, Amazon Inspector, and Semgrep, and connects them to the rest of your infrastructure.",
+          "No. It reads results from scanners such as Trivy, Docker Scout, Amazon Inspector, and Semgrep.",
       },
       {
         question: "Can I use more than one scanner?",
-        answer: "Yes. Findings from each scanner share the CVE label, so one query covers all of them.",
+        answer: "Yes. Findings share the CVE label, so one query covers every scanner.",
       },
     ],
   },

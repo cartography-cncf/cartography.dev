@@ -20,7 +20,7 @@ export default function IntegrationsPage() {
       <main id="main">
         <PageHero
           title="Integrations"
-          intro={`Cartography supports ${integrationCount} platforms. Select one to open its setup steps, schema, and sample queries.`}
+          intro={`Select one of ${integrationCount} platforms to see its setup steps and schema.`}
         >
           <nav aria-label="Categories" className="flex flex-wrap gap-2">
             {integrationGroups.map(({ slug, title }) => (
@@ -55,8 +55,7 @@ export default function IntegrationsPage() {
           <section className="rounded-2xl bg-land p-8 sm:p-10">
             <h2 className="text-3xl">Missing one?</h2>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed">
-              An integration is a Python module that reads a provider&apos;s API and loads the results into the graph. The guide
-              walks you through writing one.
+              An integration is a Python module that loads a provider&apos;s data into the graph.
             </p>
             <SiteLink href={`${DOCS_URL}dev/writing-intel-modules.html`} className="btn btn-primary mt-6">
               Write an integration
