@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { CalendarBlank, ChatsCircle, SlackLogo } from "@phosphor-icons/react/dist/ssr";
+import { CalendarBlank, ChatsCircle } from "@phosphor-icons/react/dist/ssr";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteLink } from "@/components/SiteLink";
+import { SlackMark } from "@/components/SlackMark";
 import {
   CONTRIBUTING_URL,
   DISCUSSIONS_URL,
@@ -27,7 +28,7 @@ export const metadata = pageMetadata({
 
 const PLACES = [
   {
-    icon: SlackLogo,
+    icon: SlackMark,
     title: "Slack",
     body: "Get help in #cartography on the CNCF workspace.",
     href: SLACK_URL,

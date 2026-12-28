@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarBlank, ChatsCircle, GithubLogo, SlackLogo, Star } from "@phosphor-icons/react/dist/ssr";
+import { CalendarBlank, ChatsCircle, GithubLogo, Star } from "@phosphor-icons/react/dist/ssr";
 import { CopyCommand } from "@/components/CopyCommand";
 import { Faq } from "@/components/Faq";
 import { IntegrationIcon } from "@/components/IntegrationTile";
@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Trail } from "@/components/Trail";
 import { HeroMap } from "@/components/map/HeroMap";
 import { SiteLink } from "@/components/SiteLink";
+import { SlackMark } from "@/components/SlackMark";
 import { getAllPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/dates";
 import { formatStars, getStars } from "@/lib/github";
@@ -293,7 +294,7 @@ export default async function HomePage() {
             </div>
             <ul className="divide-y-2 divide-outline/20 lg:-my-5">
               {[
-                { href: SLACK_URL, icon: SlackLogo, title: "Chat on Slack", body: "#cartography on the CNCF workspace" },
+                { href: SLACK_URL, icon: SlackMark, title: "Chat on Slack", body: "#cartography on the CNCF workspace" },
                 { href: MEETING_URL, icon: CalendarBlank, title: "Come to the monthly meeting", body: "Open to everyone, on Zoom" },
                 { href: DISCUSSIONS_URL, icon: ChatsCircle, title: "Start a discussion", body: "Questions, ideas, and show and tell" },
                 { href: "/community", icon: GithubLogo, title: "Make your first contribution", body: "Guides for new contributors" },
